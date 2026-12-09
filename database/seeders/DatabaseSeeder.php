@@ -30,14 +30,14 @@ class DatabaseSeeder extends Seeder
         }
 
         $admin = $this->usuario('Administrador AgroTraza', 'admin@agrotraza.test', User::ROL_ADMINISTRADOR, $password);
-        $ingeniero = $this->usuario('Ingeniera María Pérez', 'ingeniero@agrotraza.test', User::ROL_INGENIERO, $password);
+        $ingeniero = $this->usuario('Ingeniera Demo', 'ingeniero@agrotraza.test', User::ROL_INGENIERO, $password);
         $propietario = $this->usuario('Propietario Demo', 'propietario@agrotraza.test', User::ROL_PROPIETARIO, $password);
 
         $esperanza = Predio::updateOrCreate(
             ['nombre' => 'Finca La Esperanza'],
             [
                 'propietario' => $propietario->name,
-                'ubicacion' => 'Vereda El Cedral, Córdoba - Antioquia',
+                'ubicacion' => 'Zona de demostración A',
                 'superficie' => 240.50,
                 'user_id' => $propietario->id,
                 'activo' => true,
@@ -47,8 +47,8 @@ class DatabaseSeeder extends Seeder
         $olivos = Predio::updateOrCreate(
             ['nombre' => 'Finca Los Olivos'],
             [
-                'propietario' => 'Inversiones La Vega S.A.S.',
-                'ubicacion' => 'Vereda La Mesa, Medellín - Antioquia',
+                'propietario' => 'Empresa Demo',
+                'ubicacion' => 'Zona de demostración B',
                 'superficie' => 120,
                 'user_id' => null,
                 'activo' => true,
@@ -83,12 +83,12 @@ class DatabaseSeeder extends Seeder
         }
 
         $actividades = [
-            ['lote' => 'Lote 01', 'tipo' => 'labor', 'fecha' => '2026-10-04', 'operario' => 'Juan Rodríguez', 'estado' => 'finalizada', 'observaciones' => 'Preparación de suelo y surcado.'],
-            ['lote' => 'Lote 01', 'tipo' => 'tratamiento', 'fecha' => '2026-10-12', 'operario' => 'Ana López', 'estado' => 'finalizada', 'observaciones' => 'Aplicación de enmienda orgánica. Dosis 180 kg/ha.'],
-            ['lote' => 'Lote 01', 'tipo' => 'inspeccion', 'fecha' => '2026-10-25', 'operario' => 'María Pérez', 'estado' => 'finalizada', 'observaciones' => 'Revisión de plagas, sin hallazgos relevantes.'],
-            ['lote' => 'Lote 02', 'tipo' => 'control_calidad', 'fecha' => '2026-11-02', 'operario' => 'Ana López', 'estado' => 'en_proceso', 'observaciones' => 'Análisis de humedad en muestra de suelo.'],
-            ['lote' => 'Lote 03', 'tipo' => 'labor', 'fecha' => '2026-11-08', 'operario' => 'Pedro Sánchez', 'estado' => 'registrada', 'observaciones' => 'Siembra de pasto guinea.'],
-            ['lote' => 'Lote 04', 'tipo' => 'cosecha', 'fecha' => '2026-11-14', 'operario' => 'Juan Rodríguez', 'estado' => 'finalizada', 'observaciones' => 'Cosecha de café, 12 sacos de 60 kg.'],
+            ['lote' => 'Lote 01', 'tipo' => 'labor', 'fecha' => '2026-10-04', 'operario' => 'Operario Demo 01', 'estado' => 'finalizada', 'observaciones' => 'Preparación de suelo y surcado.'],
+            ['lote' => 'Lote 01', 'tipo' => 'tratamiento', 'fecha' => '2026-10-12', 'operario' => 'Operaria Demo 02', 'estado' => 'finalizada', 'observaciones' => 'Aplicación de enmienda orgánica. Dosis 180 kg/ha.'],
+            ['lote' => 'Lote 01', 'tipo' => 'inspeccion', 'fecha' => '2026-10-25', 'operario' => 'Operaria Demo 03', 'estado' => 'finalizada', 'observaciones' => 'Revisión de plagas, sin hallazgos relevantes.'],
+            ['lote' => 'Lote 02', 'tipo' => 'control_calidad', 'fecha' => '2026-11-02', 'operario' => 'Operaria Demo 02', 'estado' => 'en_proceso', 'observaciones' => 'Análisis de humedad en muestra de suelo.'],
+            ['lote' => 'Lote 03', 'tipo' => 'labor', 'fecha' => '2026-11-08', 'operario' => 'Operario Demo 04', 'estado' => 'registrada', 'observaciones' => 'Siembra de pasto guinea.'],
+            ['lote' => 'Lote 04', 'tipo' => 'cosecha', 'fecha' => '2026-11-14', 'operario' => 'Operario Demo 01', 'estado' => 'finalizada', 'observaciones' => 'Cosecha de café, 12 sacos de 60 kg.'],
         ];
 
         foreach ($actividades as $actividad) {

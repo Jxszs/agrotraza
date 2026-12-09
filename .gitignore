@@ -61,3 +61,13 @@ yarn-error.log
 id_rsa
 id_ed25519
 /.railway/
+
+# Respaldos de datos y claves locales
+*.sql
+!database/schema/*.sql
+*.dump
+*.bak
+*.db
+*.db-wal
+*.db-shm
+*.key
