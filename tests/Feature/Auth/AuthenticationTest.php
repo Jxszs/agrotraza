@@ -75,3 +75,20 @@ test('users are rate limited', function () {
 
     $response->assertTooManyRequests();
 });
+
+test('inertia loads the destination after signing in and signing out', function () {
+    $user = User::factory()->create();
+    $headers = ['X-Inertia' => 'true'];
+
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ], $headers)->assertStatus(409)->assertHeader('X-Inertia-Location', route('dashboard'));
+
+    $this->assertAuthenticatedAs($user);
+
+    $this->post(route('logout'), [], $headers)
+        ->assertStatus(409)->assertHeader('X-Inertia-Location', route('home'));
+
+    $this->assertGuest();
+});

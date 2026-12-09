@@ -2,8 +2,12 @@
 
 namespace App\Http\Middleware;
 
+use Closure;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
+use Symfony\Component\HttpFoundation\Response;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -15,6 +19,22 @@ class HandleInertiaRequests extends Middleware
      * @var string
      */
     protected $rootView = 'app';
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = parent::handle($request, $next);
+
+        if ($response instanceof RedirectResponse && $request->inertia() && $request->isMethod('post')) {
+            $loggedIn = $request->routeIs('login.store', 'two-factor.login.store') && $request->user();
+            $loggedOut = $request->routeIs('logout') && ! $request->user();
+
+            if ($loggedIn || $loggedOut) {
+                return Inertia::location($response);
+            }
+        }
+
+        return $response;
+    }
 
     /**
      * Determines the current asset version.
