@@ -62,6 +62,7 @@ defineOptions({
 
 const props = defineProps<{
     predio: Predio | null;
+    soloSubdivision?: boolean;
     propietarios: { value: number; label: string }[];
     trazado: { geojson: string | null };
     versiones: VersionTrazado[];
@@ -94,7 +95,9 @@ const modalidadGuardada = ref<ModalidadGuardada | null>(
     inicial.features.length > 0 ? inicial.metadata.modalidad : null,
 );
 const debeRedibujar = ref(false);
-const objetivo = ref<ObjetivoTrazado>({ tipo: 'predio' });
+const objetivo = ref<ObjetivoTrazado>({
+    tipo: props.soloSubdivision ? 'sector' : 'predio',
+});
 const sectores = ref<SectorDraft[]>([]);
 const lotes = ref<LoteDraft[]>([]);
 const sectorActivo = ref('');
@@ -440,6 +443,14 @@ function guardar(): void {
     }
 
     if (modalidad.value === 'ninguno') {
+        if (props.soloSubdivision) {
+            form.setError(
+                'geojson',
+                'El administrador debe delimitar el predio antes de subdividirlo.',
+            );
+            return;
+        }
+
         if (esEdicion && props.predio) {
             form.put(`/predios/${props.predio.id}`, { preserveScroll: true });
         } else {
@@ -503,7 +514,7 @@ sincronizar();
         </PageHeader>
 
         <form class="mt-5 space-y-5" @submit.prevent="guardar">
-            <Card>
+            <Card v-if="!soloSubdivision">
                 <CardHeader
                     ><CardTitle class="text-base"
                         >1. Datos generales del predio</CardTitle
@@ -595,6 +606,7 @@ sincronizar();
                     </CardHeader>
                     <CardContent>
                         <SelectorModalidad
+                            v-if="!soloSubdivision"
                             :model-value="modalidad"
                             :bloqueada="modalidadGuardada !== null"
                             :modalidad-guardada="modalidadGuardada"
@@ -614,6 +626,7 @@ sincronizar();
                                         ? 'default'
                                         : 'outline'
                                 "
+                                v-if="!soloSubdivision"
                                 @click="iniciarDibujo('predio')"
                             >
                                 Perímetro
@@ -651,6 +664,7 @@ sincronizar();
 
                         <SuperficieGeografica
                             v-if="modalidad === 'geografico'"
+                            :perimetro-bloqueado="soloSubdivision"
                             :features="features"
                             :objetivo="objetivo"
                             @create="alCrear"
@@ -663,6 +677,7 @@ sincronizar();
                             :features="features"
                             :objetivo="objetivo"
                             crs="local-m"
+                            :solo-lectura="soloSubdivision"
                             :escala-inicial="escalaPlano"
                             @create="alCrear"
                             @update="alActualizar"
@@ -679,8 +694,11 @@ sincronizar();
                                 Sin trazado
                             </p>
                             <p class="mt-1">
-                                Puede guardar solo los datos generales del
-                                predio.
+                                {{
+                                    soloSubdivision
+                                        ? 'El administrador debe delimitar el predio antes de subdividirlo.'
+                                        : 'Puede guardar solo los datos generales del predio.'
+                                }}
                             </p>
                         </div>
 

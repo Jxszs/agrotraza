@@ -13,6 +13,7 @@ const props = withDefaults(
         features: FeatureTrazado[];
         objetivo: ObjetivoTrazado;
         soloLectura?: boolean;
+        perimetroBloqueado?: boolean;
         tileUrl?: string;
     }>(),
     {
@@ -162,6 +163,7 @@ function sincronizarCapas(): void {
     for (const [clave, capa] of capas) {
         if (!claves.has(clave)) {
             dibujos.removeLayer(capa);
+            capa.remove();
             capas.delete(clave);
         }
     }
@@ -186,6 +188,7 @@ function sincronizarCapas(): void {
 
         if (existente !== undefined) {
             dibujos.removeLayer(existente);
+            existente.remove();
             capas.delete(clave);
         }
 
@@ -207,13 +210,18 @@ function sincronizarCapas(): void {
             fillOpacity: 0.12,
         });
         (capa as unknown as { feature: FeatureTrazado }).feature = feature;
-        capa.addTo(dibujos);
+        if (props.perimetroBloqueado && feature.properties.tipo === 'predio') {
+            if (mapa !== null) capa.addTo(mapa);
+        } else {
+            capa.addTo(dibujos);
+        }
         capas.set(clave, capa);
     }
 
-    if (!inicializado.value && dibujos.getBounds().isValid()) {
+    const limites = Leaflet.featureGroup([...capas.values()]).getBounds();
+    if (!inicializado.value && limites.isValid()) {
         inicializado.value = true;
-        mapa?.fitBounds(dibujos.getBounds(), { padding: [30, 30] });
+        mapa?.fitBounds(limites, { padding: [30, 30] });
     }
 }
 

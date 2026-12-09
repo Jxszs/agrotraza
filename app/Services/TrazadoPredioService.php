@@ -184,30 +184,51 @@ final class TrazadoPredioService
         $camposPredio['activo'] = (bool) ($datos['activo'] ?? true);
 
         return DB::transaction(function () use ($predio, $camposPredio, $trazado, $motivo, $usuario): Predio {
-            $anteriores = $predio !== null ? AuditService::valoresAnteriores($predio, array_keys($camposPredio)) : null;
-
-            if ($predio === null) {
-                $predio = Predio::query()->create($camposPredio);
-                $accion = 'Creó predio con trazado';
-            } else {
-                $predio->update($camposPredio);
-                $accion = 'Actualizó predio con trazado';
+            if ($predio !== null) {
+                $predio = Predio::query()->lockForUpdate()->findOrFail($predio->id);
             }
 
-            AuditService::registrar($accion, 'Predio', $predio->id, $anteriores, $camposPredio);
+            $soloSubdivision = $usuario instanceof User && $usuario->esAgronomo();
+            if ($soloSubdivision) {
+                $mapa = $predio?->mapa;
+                $guardado = $mapa === null ? null : ($this->featuresDe($mapa->geojson)[0] ?? null);
+                abort_unless(
+                    $mapa !== null && $guardado !== null
+                    && $this->geometria($guardado) == $this->geometria($trazado['perimetro']['feature'])
+                    && $this->geojson->metadata($mapa->geojson) == $trazado['metadata'],
+                    403,
+                    'El perímetro del predio solo puede modificarlo un administrador.',
+                );
+            }
 
-            $mapaPredio = $this->mapas->guardarPredio(
-                $predio,
-                $trazado['perimetro']['feature'],
-                $motivo,
-                $usuario,
-                true,
-                $trazado['metadata'],
-            );
-            AuditService::registrar('Registró perímetro del predio', 'MapaPredio', $mapaPredio->id, null, [
-                'predio_id' => $predio->id,
-                'area_estimada_ha' => $trazado['perimetro']['area'],
-            ]);
+            if (! $soloSubdivision) {
+                $anteriores = $predio !== null ? AuditService::valoresAnteriores($predio, array_keys($camposPredio)) : null;
+
+                if ($predio === null) {
+                    $predio = Predio::query()->create($camposPredio);
+                    $accion = 'Creó predio con trazado';
+                } else {
+                    $predio->update($camposPredio);
+                    $accion = 'Actualizó predio con trazado';
+                }
+
+                AuditService::registrar($accion, 'Predio', $predio->id, $anteriores, $camposPredio);
+
+                $mapaPredio = $this->mapas->guardarPredio(
+                    $predio,
+                    $trazado['perimetro']['feature'],
+                    $motivo,
+                    $usuario,
+                    true,
+                    $trazado['metadata'],
+                );
+                AuditService::registrar('Registró perímetro del predio', 'MapaPredio', $mapaPredio->id, null, [
+                    'predio_id' => $predio->id,
+                    'area_estimada_ha' => $trazado['perimetro']['area'],
+                ]);
+            }
+
+            abort_if($predio === null, 403);
 
             /** @var array<string, Sector> $sectoresPorClave */
             $sectoresPorClave = [];

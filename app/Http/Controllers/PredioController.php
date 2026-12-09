@@ -118,6 +118,7 @@ class PredioController extends Controller
 
         return Inertia::render('agrotraza/Predios/Form', [
             'predio' => Presenters::predio($predio),
+            'soloSubdivision' => request()->user()->esAgronomo(),
             'propietarios' => $this->usuariosParaSelector(),
             'trazado' => ['geojson' => $this->trazado->geojsonActual($predio)],
             'versiones' => $this->trazado->versiones($predio),
@@ -139,6 +140,10 @@ class PredioController extends Controller
             ]);
 
             return redirect()->route('predios.index');
+        }
+
+        if ($request->user()->esAgronomo()) {
+            unset($datos['superficie']);
         }
 
         $anteriores = AuditService::valoresAnteriores($predio, array_keys($datos));
