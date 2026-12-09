@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MapPinned, PenLine, Slash } from '@lucide/vue';
+import { MapPinned, Slash } from '@lucide/vue';
 import { Button } from '@/components/ui/button';
 import type {
     ModalidadGuardada,
@@ -35,12 +35,6 @@ const opciones = [
         detalle: 'Perímetro sobre mapa y teselas',
         icono: MapPinned,
     },
-    {
-        valor: 'plano' as const,
-        titulo: 'Plano 2D',
-        detalle: 'Metros, cuadrícula y escala real',
-        icono: PenLine,
-    },
 ];
 
 function elegir(valor: ModalidadTrazado): void {
@@ -56,7 +50,7 @@ function elegir(valor: ModalidadTrazado): void {
 
 <template>
     <div class="mb-4 space-y-2">
-        <div class="grid gap-2 sm:grid-cols-3">
+        <div class="grid gap-2 sm:grid-cols-2">
             <button
                 v-for="opcion in opciones"
                 :key="opcion.valor"
