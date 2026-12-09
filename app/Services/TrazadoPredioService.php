@@ -228,8 +228,6 @@ final class TrazadoPredioService
                 ]);
             }
 
-            abort_if($predio === null, 403);
-
             /** @var array<string, Sector> $sectoresPorClave */
             $sectoresPorClave = [];
 
