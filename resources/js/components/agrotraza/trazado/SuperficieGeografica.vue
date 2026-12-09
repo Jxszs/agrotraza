@@ -66,15 +66,19 @@ async function buscarLugar(): Promise<void> {
     lugares.value = [];
     mensaje.value = 'Buscando ubicaciones…';
 
+    const espera = window.setTimeout(() => controlador.abort(), 12000);
+
     try {
         const url = new URL('https://photon.komoot.io/api/');
-        url.searchParams.set('q', consulta.value.trim());
-        url.searchParams.set('limit', '5');
+        url.searchParams.set(
+            'q',
+            consulta.value.trim().replace(/[,;]+/g, ' ').replace(/\s+/g, ' '),
+        );
+        url.searchParams.set('limit', '8');
+        url.searchParams.set('lat', '-33.45');
+        url.searchParams.set('lon', '-70.67');
         const respuesta = await fetch(url, {
-            signal: AbortSignal.any([
-                controlador.signal,
-                AbortSignal.timeout(12000),
-            ]),
+            signal: controlador.signal,
         });
         if (!respuesta.ok) {
             throw new Error('Búsqueda no disponible');
@@ -105,13 +109,14 @@ async function buscarLugar(): Promise<void> {
         );
         mensaje.value = lugares.value.length
             ? 'Selecciona una ubicación para centrar el mapa.'
-            : 'Sin resultados. Prueba con una localidad o agrega la comuna.';
+            : 'Dirección sin resultados. Prueba con la calle y la comuna sin el número.';
     } catch {
-        if (!controlador.signal.aborted) {
+        if (!controlador.signal.aborted || mensaje.value) {
             mensaje.value =
                 'No se pudo consultar el buscador. Inténtalo de nuevo.';
         }
     } finally {
+        window.clearTimeout(espera);
         buscando.value = false;
     }
 }
@@ -339,7 +344,7 @@ onBeforeUnmount(() => {
             <input
                 v-model="consulta"
                 type="search"
-                placeholder="Dirección, comuna o localidad"
+                placeholder="Ej. Alameda 340, Santiago"
                 class="mt-1 block w-full rounded-md border bg-background px-3 py-2"
                 @keydown.enter.prevent.stop="buscarLugar"
             />
