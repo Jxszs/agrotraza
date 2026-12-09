@@ -29,4 +29,3 @@ En una base local de prueba, asigna una contraseña privada a `DEMO_PASSWORD` en
 Como administrador, crea un predio geográfico y prepara su acceso y operarios. Como ingeniero, guarda un sector y un lote, y registra un riego con cantidad, unidad y un operario asignado al predio y vigente en la fecha del riego. Como propietario asignado, busca ese registro en Historial. Como administrador, comprueba la corrección con motivo en Auditoría.
 
 Ejecuta `composer ci:check` para las comprobaciones del repositorio. Para la evaluación, usa el commit indicado en la entrega y verifica que coincide con el despliegue activo.
-

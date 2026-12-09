@@ -12,19 +12,19 @@ Acceso al repositorio y a un proyecto de Railway. Para preparar una clave nueva 
 
 ## 3. Variables del servicio web
 
-| Variable | Valor |
-| --- | --- |
-| APP_ENV | `production` |
-| APP_DEBUG | `false` |
-| APP_KEY | Clave propia del ambiente, generada con `php artisan key:generate --show` |
-| APP_URL | URL pública HTTPS del servicio |
-| ASSET_URL | La misma URL pública HTTPS |
-| DB_CONNECTION | `mysql` |
-| DB_HOST | `${{MySQL.MYSQLHOST}}` |
-| DB_PORT | `${{MySQL.MYSQLPORT}}` |
-| DB_DATABASE | `${{MySQL.MYSQLDATABASE}}` |
-| DB_USERNAME | `${{MySQL.MYSQLUSER}}` |
-| DB_PASSWORD | `${{MySQL.MYSQLPASSWORD}}` |
+| Variable      | Valor                                                                     |
+| ------------- | ------------------------------------------------------------------------- |
+| APP_ENV       | `production`                                                              |
+| APP_DEBUG     | `false`                                                                   |
+| APP_KEY       | Clave propia del ambiente, generada con `php artisan key:generate --show` |
+| APP_URL       | URL pública HTTPS del servicio                                            |
+| ASSET_URL     | La misma URL pública HTTPS                                                |
+| DB_CONNECTION | `mysql`                                                                   |
+| DB_HOST       | `${{MySQL.MYSQLHOST}}`                                                    |
+| DB_PORT       | `${{MySQL.MYSQLPORT}}`                                                    |
+| DB_DATABASE   | `${{MySQL.MYSQLDATABASE}}`                                                |
+| DB_USERNAME   | `${{MySQL.MYSQLUSER}}`                                                    |
+| DB_PASSWORD   | `${{MySQL.MYSQLPASSWORD}}`                                                |
 
 Ajusta el prefijo `MySQL` si el servicio tiene otro nombre. Guarda claves y contraseñas en Variables y conserva la misma `APP_KEY` en los despliegues del ambiente. El archivo `.env.example` es una plantilla.
 
@@ -48,13 +48,12 @@ Si el ambiente usa Resend, configura `MAIL_MAILER=resend`, `RESEND_API_KEY`, `MA
 
 ## 7. Qué revisar si falla
 
-| Síntoma | Comprobación |
-| --- | --- |
-| CI falla | Abre el paso fallido del commit en GitHub Actions y revisa la primera anotación. |
-| Error 500 o clave ausente | Revisa `APP_KEY` y los registros del servicio web. |
-| Pantalla en blanco o contenido mixto | Comprueba que `APP_URL` y `ASSET_URL` usen el dominio HTTPS. |
-| Error de conexión o tabla inexistente | Comprueba el servicio MySQL, sus referencias y el registro de migraciones. |
+| Síntoma                               | Comprobación                                                                                                     |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| CI falla                              | Abre el paso fallido del commit en GitHub Actions y revisa la primera anotación.                                 |
+| Error 500 o clave ausente             | Revisa `APP_KEY` y los registros del servicio web.                                                               |
+| Pantalla en blanco o contenido mixto  | Comprueba que `APP_URL` y `ASSET_URL` usen el dominio HTTPS.                                                     |
+| Error de conexión o tabla inexistente | Comprueba el servicio MySQL, sus referencias y el registro de migraciones.                                       |
 | El correo no llega o el enlace da 403 | Revisa el envío en Resend, el remitente y la URL HTTPS. Solicita un enlace nuevo tras corregir la configuración. |
 
 Referencias: [Railpack para PHP y Laravel](https://railpack.com/languages/php/), [Railway: paso previo al despliegue](https://docs.railway.com/deployments/pre-deploy-command).
-
