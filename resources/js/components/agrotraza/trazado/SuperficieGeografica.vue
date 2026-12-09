@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import type * as LeafletModule from "leaflet";
-import { onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { clavesInvalidas } from "@/lib/agrotraza/trazado";
-import type { FeatureTrazado, GeometriaPoligono, ObjetivoTrazado } from "@/lib/agrotraza/trazado";
+import type * as LeafletModule from 'leaflet';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { clavesInvalidas } from '@/lib/agrotraza/trazado';
+import type {
+    FeatureTrazado,
+    GeometriaPoligono,
+    ObjetivoTrazado,
+} from '@/lib/agrotraza/trazado';
 
 const props = withDefaults(
     defineProps<{
@@ -13,7 +17,7 @@ const props = withDefaults(
     }>(),
     {
         soloLectura: false,
-        tileUrl: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        tileUrl: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     },
 );
 
@@ -39,16 +43,16 @@ type ResultadoPhoton = {
     properties: Record<string, string | undefined>;
 };
 
-const consulta = ref("");
+const consulta = ref('');
 const lugares = ref<Lugar[]>([]);
-const mensaje = ref("");
+const mensaje = ref('');
 const buscando = ref(false);
 let solicitud: AbortController | null = null;
 
 watch(consulta, () => {
     solicitud?.abort();
     lugares.value = [];
-    mensaje.value = "";
+    mensaje.value = '';
 });
 
 async function buscarLugar(): Promise<void> {
@@ -60,38 +64,52 @@ async function buscarLugar(): Promise<void> {
     solicitud = controlador;
     buscando.value = true;
     lugares.value = [];
-    mensaje.value = "Buscando ubicaciones…";
+    mensaje.value = 'Buscando ubicaciones…';
 
     try {
-        const url = new URL("https://photon.komoot.io/api/");
-        url.searchParams.set("q", consulta.value.trim());
-        url.searchParams.set("limit", "5");
+        const url = new URL('https://photon.komoot.io/api/');
+        url.searchParams.set('q', consulta.value.trim());
+        url.searchParams.set('limit', '5');
         const respuesta = await fetch(url, {
-            signal: AbortSignal.any([controlador.signal, AbortSignal.timeout(12000)]),
+            signal: AbortSignal.any([
+                controlador.signal,
+                AbortSignal.timeout(12000),
+            ]),
         });
         if (!respuesta.ok) {
-            throw new Error("Búsqueda no disponible");
+            throw new Error('Búsqueda no disponible');
         }
 
         const datos: { features: ResultadoPhoton[] } = await respuesta.json();
         if (controlador.signal.aborted) return;
 
-        lugares.value = datos.features.flatMap(({ geometry, properties: p }) => {
-            const [longitud, latitud] = geometry.coordinates;
-            const calle = [p.street, p.housenumber].filter(Boolean).join(" ");
-            const nombre = [
-                ...new Set([p.name, calle, p.city, p.state, p.country].filter(Boolean)),
-            ].join(", ");
-            return nombre && Number.isFinite(latitud) && Number.isFinite(longitud)
-                ? [{ nombre, latitud, longitud }]
-                : [];
-        });
+        lugares.value = datos.features.flatMap(
+            ({ geometry, properties: p }) => {
+                const [longitud, latitud] = geometry.coordinates;
+                const calle = [p.street, p.housenumber]
+                    .filter(Boolean)
+                    .join(' ');
+                const nombre = [
+                    ...new Set(
+                        [p.name, calle, p.city, p.state, p.country].filter(
+                            Boolean,
+                        ),
+                    ),
+                ].join(', ');
+                return nombre &&
+                    Number.isFinite(latitud) &&
+                    Number.isFinite(longitud)
+                    ? [{ nombre, latitud, longitud }]
+                    : [];
+            },
+        );
         mensaje.value = lugares.value.length
-            ? "Selecciona una ubicación para centrar el mapa."
-            : "Sin resultados. Prueba con una localidad o agrega la comuna.";
+            ? 'Selecciona una ubicación para centrar el mapa.'
+            : 'Sin resultados. Prueba con una localidad o agrega la comuna.';
     } catch {
         if (!controlador.signal.aborted) {
-            mensaje.value = "No se pudo consultar el buscador. Inténtalo de nuevo.";
+            mensaje.value =
+                'No se pudo consultar el buscador. Inténtalo de nuevo.';
         }
     } finally {
         buscando.value = false;
@@ -106,14 +124,14 @@ function centrarLugar(lugar: Lugar): void {
 
 function color(feature: FeatureTrazado, invalidas: string[]): string {
     if (invalidas.includes(feature.properties.clave)) {
-        return "#dc2626";
+        return '#dc2626';
     }
 
-    if (feature.properties.tipo === "predio") {
-        return "#2563eb";
+    if (feature.properties.tipo === 'predio') {
+        return '#2563eb';
     }
 
-    return feature.properties.tipo === "sector" ? "#16a34a" : "#f59e0b";
+    return feature.properties.tipo === 'sector' ? '#16a34a' : '#f59e0b';
 }
 
 function huella(geometry: GeometriaPoligono): string {
@@ -130,9 +148,11 @@ function sincronizarCapas(): void {
     }
 
     const invalidas = clavesInvalidas(props.features);
-    emit("invalid", invalidas);
+    emit('invalid', invalidas);
 
-    const claves = new Set(props.features.map((feature) => feature.properties.clave));
+    const claves = new Set(
+        props.features.map((feature) => feature.properties.clave),
+    );
 
     for (const [clave, capa] of capas) {
         if (!claves.has(clave)) {
@@ -149,7 +169,8 @@ function sincronizarCapas(): void {
             existente !== undefined &&
             huella(geometriaDe(existente)) === huella(feature.geometry)
         ) {
-            (existente as unknown as { feature: FeatureTrazado }).feature = feature;
+            (existente as unknown as { feature: FeatureTrazado }).feature =
+                feature;
             existente.setStyle({
                 color: color(feature, invalidas),
                 weight: invalidas.includes(clave) ? 3 : 2,
@@ -165,7 +186,10 @@ function sincronizarCapas(): void {
 
         const anillo = feature.geometry.coordinates[0] ?? [];
         const latlngs = anillo
-            .filter((punto): punto is number[] => Array.isArray(punto) && punto.length >= 2)
+            .filter(
+                (punto): punto is number[] =>
+                    Array.isArray(punto) && punto.length >= 2,
+            )
             .map((punto) => [punto[1], punto[0]] as [number, number]);
 
         if (latlngs.length < 3) {
@@ -193,12 +217,12 @@ onMounted(async () => {
         return;
     }
 
-    const modulo = await import("leaflet");
+    const modulo = await import('leaflet');
     Leaflet = modulo.default;
-    await import("leaflet/dist/leaflet.css");
-    await import("@/lib/leaflet-draw-compat");
-    await import("leaflet-draw");
-    await import("leaflet-draw/dist/leaflet.draw.css");
+    await import('leaflet/dist/leaflet.css');
+    await import('@/lib/leaflet-draw-compat');
+    await import('leaflet-draw');
+    await import('leaflet-draw/dist/leaflet.draw.css');
 
     if (contenedor.value === null) {
         return;
@@ -206,7 +230,7 @@ onMounted(async () => {
 
     mapa = Leaflet.map(contenedor.value).setView([-16.5, -68.15], 11);
     Leaflet.tileLayer(props.tileUrl, {
-        attribution: "&copy; OpenStreetMap contributors",
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19,
     }).addTo(mapa);
     dibujos = Leaflet.featureGroup().addTo(mapa);
@@ -235,22 +259,28 @@ onMounted(async () => {
     });
     mapa.addControl(control);
 
-    mapa.on(Leaflet.Draw.Event.CREATED, (evento: LeafletModule.LeafletEvent) => {
-        const creado = evento as LeafletModule.DrawEvents.Created;
+    mapa.on(
+        Leaflet.Draw.Event.CREATED,
+        (evento: LeafletModule.LeafletEvent) => {
+            const creado = evento as LeafletModule.DrawEvents.Created;
 
-        if (!(creado.layer instanceof Leaflet.Polygon)) {
-            return;
-        }
+            if (!(creado.layer instanceof Leaflet.Polygon)) {
+                return;
+            }
 
-        emit("create", geometriaDe(creado.layer));
-    });
+            emit('create', geometriaDe(creado.layer));
+        },
+    );
 
     mapa.on(Leaflet.Draw.Event.EDITED, () => {
         const actualizados = props.features
             .map((feature) => {
                 const capa = capas.get(feature.properties.clave);
 
-                if (capa === undefined || huella(geometriaDe(capa)) === huella(feature.geometry)) {
+                if (
+                    capa === undefined ||
+                    huella(geometriaDe(capa)) === huella(feature.geometry)
+                ) {
                     return null;
                 }
 
@@ -260,24 +290,31 @@ onMounted(async () => {
                 };
             })
             .filter(
-                (valor): valor is { clave: string; geometry: GeometriaPoligono } => valor !== null,
+                (
+                    valor,
+                ): valor is { clave: string; geometry: GeometriaPoligono } =>
+                    valor !== null,
             );
 
-        actualizados.forEach((payload) => emit("update", payload));
+        actualizados.forEach((payload) => emit('update', payload));
     });
 
-    mapa.on(Leaflet.Draw.Event.DELETED, (evento: LeafletModule.LeafletEvent) => {
-        const eliminadas = (evento as LeafletModule.DrawEvents.Deleted).layers;
-        const claves: string[] = [];
-        eliminadas.eachLayer((capa) => {
-            const clave = (capa as unknown as { feature?: FeatureTrazado }).feature?.properties
-                .clave;
-            if (clave !== undefined) {
-                claves.push(clave);
-            }
-        });
-        emit("remove", claves);
-    });
+    mapa.on(
+        Leaflet.Draw.Event.DELETED,
+        (evento: LeafletModule.LeafletEvent) => {
+            const eliminadas = (evento as LeafletModule.DrawEvents.Deleted)
+                .layers;
+            const claves: string[] = [];
+            eliminadas.eachLayer((capa) => {
+                const clave = (capa as unknown as { feature?: FeatureTrazado })
+                    .feature?.properties.clave;
+                if (clave !== undefined) {
+                    claves.push(clave);
+                }
+            });
+            emit('remove', claves);
+        },
+    );
 });
 
 watch(
@@ -317,7 +354,10 @@ onBeforeUnmount(() => {
         </button>
         <p role="status" class="text-sm text-muted-foreground">{{ mensaje }}</p>
         <ul v-if="lugares.length" class="divide-y rounded-md border">
-            <li v-for="lugar in lugares" :key="lugar.nombre + lugar.latitud + lugar.longitud">
+            <li
+                v-for="lugar in lugares"
+                :key="lugar.nombre + lugar.latitud + lugar.longitud"
+            >
                 <button
                     type="button"
                     class="w-full px-3 py-2 text-left text-sm hover:bg-muted"
@@ -342,7 +382,8 @@ onBeforeUnmount(() => {
             v-if="listo && objetivo.tipo !== 'predio'"
             class="pointer-events-none absolute top-3 left-3 rounded-md bg-background/90 px-2 py-1 text-xs text-muted-foreground shadow"
         >
-            Dibuje un {{ objetivo.tipo }}; la herramienta activa no cambia automáticamente.
+            Dibuje un {{ objetivo.tipo }}; la herramienta activa no cambia
+            automáticamente.
         </div>
     </div>
 </template>
