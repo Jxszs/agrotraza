@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { ArrowLeft, ClipboardList, Pencil, Plus, ShieldCheck } from '@lucide/vue';
+import {
+    ArrowLeft,
+    ClipboardList,
+    Pencil,
+    Plus,
+    ShieldCheck,
+} from '@lucide/vue';
 import EmptyState from '@/components/agrotraza/EmptyState.vue';
 import PageHeader from '@/components/agrotraza/PageHeader.vue';
 import StatusBadge from '@/components/agrotraza/StatusBadge.vue';
@@ -245,7 +251,8 @@ function fechaOGuion(valor: string | null): string {
                     <div
                         class="rounded-md bg-muted/40 p-3 text-xs text-muted-foreground"
                     >
-                        Producción, recursos y reglas de plantación disponibles para este ciclo.
+                        Producción, recursos y reglas de plantación disponibles
+                        para este ciclo.
                     </div>
                     <Link
                         :href="`/produccion/${props.ciclo.id}`"
@@ -319,11 +326,15 @@ function fechaOGuion(valor: string | null): string {
         <Card class="mt-5">
             <CardHeader>
                 <CardTitle class="flex items-center gap-2 text-base"
-                    ><ShieldCheck class="size-4" /> Reglas de plantación aplicadas</CardTitle
+                    ><ShieldCheck class="size-4" /> Reglas de plantación
+                    aplicadas</CardTitle
                 >
             </CardHeader>
             <CardContent>
-                <div v-if="props.reglas_aplicadas.length" class="overflow-x-auto">
+                <div
+                    v-if="props.reglas_aplicadas.length"
+                    class="overflow-x-auto"
+                >
                     <table class="agro-table">
                         <thead class="bg-muted/40">
                             <tr>
@@ -340,16 +351,24 @@ function fechaOGuion(valor: string | null): string {
                                 :key="aplicacion.id"
                                 class="border-t border-border/60"
                             >
-                                <td class="agro-td font-medium">{{ aplicacion.regla_nombre }}</td>
+                                <td class="agro-td font-medium">
+                                    {{ aplicacion.regla_nombre }}
+                                </td>
                                 <td class="agro-td">
                                     <StatusBadge
                                         :value="aplicacion.resultado"
                                         :label="aplicacion.resultado_label"
                                     />
                                 </td>
-                                <td class="agro-td text-muted-foreground">{{ aplicacion.mensaje }}</td>
-                                <td class="agro-td tabular-nums">{{ aplicacion.parametros_label }}</td>
-                                <td class="agro-td text-muted-foreground">{{ aplicacion.fecha }}</td>
+                                <td class="agro-td text-muted-foreground">
+                                    {{ aplicacion.mensaje }}
+                                </td>
+                                <td class="agro-td tabular-nums">
+                                    {{ aplicacion.parametros_label }}
+                                </td>
+                                <td class="agro-td text-muted-foreground">
+                                    {{ aplicacion.fecha }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>

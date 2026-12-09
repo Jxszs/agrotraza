@@ -45,32 +45,73 @@ function abrirCiclo(): void {
         >
             <template #actions>
                 <Link href="/recursos">
-                    <Button variant="outline" size="sm"><Package /> Catálogo</Button>
+                    <Button variant="outline" size="sm"
+                        ><Package /> Catálogo</Button
+                    >
                 </Link>
-                <Link v-if="puedeGestionar" href="/recursos/planificacion/estimaciones/create">
+                <Link
+                    v-if="puedeGestionar"
+                    href="/recursos/planificacion/estimaciones/create"
+                >
                     <Button size="sm"><FileBarChart /> Nueva estimación</Button>
                 </Link>
-                <Link v-if="puedeGestionar" href="/recursos/planificacion/usos/create">
-                    <Button size="sm" variant="outline"><Sprout /> Registrar uso</Button>
+                <Link
+                    v-if="puedeGestionar"
+                    href="/recursos/planificacion/usos/create"
+                >
+                    <Button size="sm" variant="outline"
+                        ><Sprout /> Registrar uso</Button
+                    >
                 </Link>
             </template>
         </PageHeader>
 
         <div class="mb-5 grid gap-4 sm:grid-cols-3">
-            <StatCard title="Ciclos con recursos" :value="props.totales.ciclos" detail="Estimación o uso registrado" :icon="Sprout" />
-            <StatCard title="Recursos activos" :value="props.totales.recursos" detail="Disponibles para planificar" :icon="Package" />
-            <StatCard title="Criterio" value="Estimado vs. usado" detail="Comparación por recurso y ciclo" :icon="FileBarChart" />
+            <StatCard
+                title="Ciclos con recursos"
+                :value="props.totales.ciclos"
+                detail="Estimación o uso registrado"
+                :icon="Sprout"
+            />
+            <StatCard
+                title="Recursos activos"
+                :value="props.totales.recursos"
+                detail="Disponibles para planificar"
+                :icon="Package"
+            />
+            <StatCard
+                title="Criterio"
+                value="Estimado vs. usado"
+                detail="Comparación por recurso y ciclo"
+                :icon="FileBarChart"
+            />
         </div>
 
-        <div class="agro-panel mb-5 flex flex-col gap-2 p-4 sm:flex-row sm:items-end">
+        <div
+            class="agro-panel mb-5 flex flex-col gap-2 p-4 sm:flex-row sm:items-end"
+        >
             <div class="flex-1">
-                <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Ir al detalle de un ciclo</label>
-                <select v-model="cicloSeleccionado" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none">
+                <label
+                    class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                    >Ir al detalle de un ciclo</label
+                >
+                <select
+                    v-model="cicloSeleccionado"
+                    class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none"
+                >
                     <option value="">Seleccione un ciclo</option>
-                    <option v-for="ciclo in props.ciclos" :key="ciclo.value" :value="ciclo.value">{{ ciclo.label }}</option>
+                    <option
+                        v-for="ciclo in props.ciclos"
+                        :key="ciclo.value"
+                        :value="ciclo.value"
+                    >
+                        {{ ciclo.label }}
+                    </option>
                 </select>
             </div>
-            <Button size="sm" :disabled="!cicloSeleccionado" @click="abrirCiclo">Abrir <ArrowRight /></Button>
+            <Button size="sm" :disabled="!cicloSeleccionado" @click="abrirCiclo"
+                >Abrir <ArrowRight
+            /></Button>
         </div>
 
         <div class="agro-panel overflow-hidden">
@@ -87,14 +128,31 @@ function abrirCiclo(): void {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="fila in props.resumen" :key="fila.ciclo.id" class="border-t border-border/60">
-                            <td class="agro-td font-medium">{{ fila.ciclo.etiqueta }}</td>
-                            <td class="agro-td">{{ fila.ciclo.cultivo_nombre }}</td>
-                            <td class="agro-td text-right tabular-nums">{{ fila.recursos }}</td>
-                            <td class="agro-td text-right tabular-nums">{{ fila.estimaciones }}</td>
-                            <td class="agro-td text-right tabular-nums">{{ fila.usos }}</td>
+                        <tr
+                            v-for="fila in props.resumen"
+                            :key="fila.ciclo.id"
+                            class="border-t border-border/60"
+                        >
+                            <td class="agro-td font-medium">
+                                {{ fila.ciclo.etiqueta }}
+                            </td>
+                            <td class="agro-td">
+                                {{ fila.ciclo.cultivo_nombre }}
+                            </td>
+                            <td class="agro-td text-right tabular-nums">
+                                {{ fila.recursos }}
+                            </td>
+                            <td class="agro-td text-right tabular-nums">
+                                {{ fila.estimaciones }}
+                            </td>
+                            <td class="agro-td text-right tabular-nums">
+                                {{ fila.usos }}
+                            </td>
                             <td class="agro-td text-right">
-                                <Link :href="`/recursos/planificacion/${fila.ciclo.id}`" class="text-sm text-primary hover:underline">
+                                <Link
+                                    :href="`/recursos/planificacion/${fila.ciclo.id}`"
+                                    class="text-sm text-primary hover:underline"
+                                >
                                     Ver comparación →
                                 </Link>
                             </td>

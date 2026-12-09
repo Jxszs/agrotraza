@@ -35,7 +35,11 @@ const filtros = reactive({
 });
 
 function filtrar(): void {
-    router.get('/predios', { ...filtros }, { preserveState: true, preserveScroll: true, replace: true });
+    router.get(
+        '/predios',
+        { ...filtros },
+        { preserveState: true, preserveScroll: true, replace: true },
+    );
 }
 
 function limpiar(): void {
@@ -45,11 +49,19 @@ function limpiar(): void {
 }
 
 function cambiarEstado(predio: Predio): void {
-    router.patch(`/predios/${predio.id}/estado`, { activo: !predio.activo }, { preserveScroll: true });
+    router.patch(
+        `/predios/${predio.id}/estado`,
+        { activo: !predio.activo },
+        { preserveScroll: true },
+    );
 }
 
 function eliminar(predio: Predio): void {
-    if (confirm(`¿Desactivar el predio "${predio.nombre}"? Su historial se conservará.`)) {
+    if (
+        confirm(
+            `¿Desactivar el predio "${predio.nombre}"? Su historial se conservará.`,
+        )
+    ) {
         router.delete(`/predios/${predio.id}`, { preserveScroll: true });
     }
 }
@@ -73,11 +85,21 @@ function eliminar(predio: Predio): void {
         <div class="agro-panel mb-4 p-4">
             <form class="agro-filter-grid" @submit.prevent="filtrar">
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Buscar</label>
-                    <Input v-model="filtros.q" placeholder="Nombre, propietario o ubicación" @keyup.enter="filtrar" />
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Buscar</label
+                    >
+                    <Input
+                        v-model="filtros.q"
+                        placeholder="Nombre, propietario o ubicación"
+                        @keyup.enter="filtrar"
+                    />
                 </div>
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Estado</label>
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Estado</label
+                    >
                     <select
                         v-model="filtros.activo"
                         class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -89,7 +111,13 @@ function eliminar(predio: Predio): void {
                 </div>
                 <div class="flex items-end gap-2">
                     <Button type="submit" size="sm"><Search /> Filtrar</Button>
-                    <Button type="button" size="sm" variant="ghost" @click="limpiar">Limpiar</Button>
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        @click="limpiar"
+                        >Limpiar</Button
+                    >
                 </div>
             </form>
         </div>
@@ -114,38 +142,74 @@ function eliminar(predio: Predio): void {
                             :key="predio.id"
                             class="border-t border-border/60 transition-colors hover:bg-muted/30"
                         >
-                            <td class="agro-td font-medium">{{ predio.nombre }}</td>
+                            <td class="agro-td font-medium">
+                                {{ predio.nombre }}
+                            </td>
                             <td class="agro-td">{{ predio.propietario }}</td>
-                            <td class="agro-td text-muted-foreground">{{ predio.ubicacion ?? '—' }}</td>
-                            <td class="agro-td tabular-nums">{{ predio.superficie ?? '—' }}</td>
                             <td class="agro-td text-muted-foreground">
-                                {{ predio.sectores_count }} sectores · {{ predio.lotes_count }} lotes
+                                {{ predio.ubicacion ?? '—' }}
+                            </td>
+                            <td class="agro-td tabular-nums">
+                                {{ predio.superficie ?? '—' }}
+                            </td>
+                            <td class="agro-td text-muted-foreground">
+                                {{ predio.sectores_count }} sectores ·
+                                {{ predio.lotes_count }} lotes
                             </td>
                             <td class="agro-td">
                                 <StatusBadge
-                                    :value="predio.activo ? 'activo' : 'inactivo'"
-                                    :label="predio.activo ? 'Activo' : 'Inactivo'"
+                                    :value="
+                                        predio.activo ? 'activo' : 'inactivo'
+                                    "
+                                    :label="
+                                        predio.activo ? 'Activo' : 'Inactivo'
+                                    "
                                 />
                             </td>
                             <td class="agro-td">
                                 <div class="flex justify-end gap-1">
                                     <Link :href="`/predios/${predio.id}`">
-                                        <Button variant="ghost" size="icon-sm" title="Ver detalle"><Eye /></Button>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon-sm"
+                                            title="Ver detalle"
+                                            ><Eye
+                                        /></Button>
                                     </Link>
-                                    <Link :href="`/reportes/exportar-csv?predio_id=${predio.id}`">
-                                        <Button variant="ghost" size="icon-sm" title="Descargar CSV del predio"><Download /></Button>
+                                    <Link
+                                        :href="`/reportes/exportar-csv?predio_id=${predio.id}`"
+                                    >
+                                        <Button
+                                            variant="ghost"
+                                            size="icon-sm"
+                                            title="Descargar CSV del predio"
+                                            ><Download
+                                        /></Button>
                                     </Link>
                                     <template v-if="puedeGestionar">
-                                        <Link :href="`/predios/${predio.id}/edit`">
-                                            <Button variant="ghost" size="icon-sm" title="Editar"><Pencil /></Button>
+                                        <Link
+                                            :href="`/predios/${predio.id}/edit`"
+                                        >
+                                            <Button
+                                                variant="ghost"
+                                                size="icon-sm"
+                                                title="Editar"
+                                                ><Pencil
+                                            /></Button>
                                         </Link>
                                         <Button
                                             variant="ghost"
                                             size="icon-sm"
-                                            :title="predio.activo ? 'Desactivar' : 'Activar'"
+                                            :title="
+                                                predio.activo
+                                                    ? 'Desactivar'
+                                                    : 'Activar'
+                                            "
                                             @click="cambiarEstado(predio)"
                                         >
-                                            <span class="text-xs font-bold">{{ predio.activo ? 'Off' : 'On' }}</span>
+                                            <span class="text-xs font-bold">{{
+                                                predio.activo ? 'Off' : 'On'
+                                            }}</span>
                                         </Button>
                                         <Button
                                             variant="ghost"
@@ -165,9 +229,11 @@ function eliminar(predio: Predio): void {
             <EmptyState
                 v-else
                 title="No hay predios registrados"
-                :description="puedeCrear
-                    ? 'Crea un predio para comenzar a organizar sectores y lotes.'
-                    : 'Los predios asignados a tu cuenta aparecerán aquí.'"
+                :description="
+                    puedeCrear
+                        ? 'Crea un predio para comenzar a organizar sectores y lotes.'
+                        : 'Los predios asignados a tu cuenta aparecerán aquí.'
+                "
             />
             <div class="px-4 pb-4">
                 <Pagination :links="props.predios.links" />

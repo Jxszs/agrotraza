@@ -53,16 +53,16 @@ El registro público nuevo crea cuentas con rol `ingeniero`, para permitir la ev
 
 ## 3. Roles y permisos
 
-| Módulo                                 | Administrador     | Ingeniero         | Propietario                       |
-| -------------------------------------- | ----------------- | ----------------- | --------------------------------- |
-| Predios                                | Crear, editar, desactivar | Editar y desactivar los visibles | Ver y descargar CSV/impresión de los suyos |
-| Sectores, lotes y actividades          | Lectura/escritura | Lectura/escritura | Sólo lectura de predios asignados |
-| Historial y reportes                   | Sí                | Sí                | Sí, limitado a sus predios        |
-| Auditoría                              | Sí                | Sí                | No                                |
-| Usuarios y respaldos                   | Sí                | No                | No                                |
-| Producción, recursos y reglas          | Lectura/escritura | Lectura/escritura | Sólo lectura                      |
-| Mapa 2D de lotes                       | Lectura/escritura | Lectura/escritura | Sólo lectura de lotes asignados   |
-| Asistente de trazado del predio        | Lectura/escritura | Lectura/escritura | Sólo lectura de predios asignados |
+| Módulo                          | Administrador             | Ingeniero                        | Propietario                                |
+| ------------------------------- | ------------------------- | -------------------------------- | ------------------------------------------ |
+| Predios                         | Crear, editar, desactivar | Editar y desactivar los visibles | Ver y descargar CSV/impresión de los suyos |
+| Sectores, lotes y actividades   | Lectura/escritura         | Lectura/escritura                | Sólo lectura de predios asignados          |
+| Historial y reportes            | Sí                        | Sí                               | Sí, limitado a sus predios                 |
+| Auditoría                       | Sí                        | Sí                               | No                                         |
+| Usuarios y respaldos            | Sí                        | No                               | No                                         |
+| Producción, recursos y reglas   | Lectura/escritura         | Lectura/escritura                | Sólo lectura                               |
+| Mapa 2D de lotes                | Lectura/escritura         | Lectura/escritura                | Sólo lectura de lotes asignados            |
+| Asistente de trazado del predio | Lectura/escritura         | Lectura/escritura                | Sólo lectura de predios asignados          |
 
 La seguridad se aplica en servidor mediante el middleware `role` (`app/Http/Middleware/EnsureRole.php`) y los scopes `visiblesPara()` de los modelos. La interfaz oculta las acciones no permitidas, pero no es la única barrera.
 
@@ -145,18 +145,18 @@ El comando `migrate:fresh --seed --force` continúa disponible en la sección 2 
 
 ## 10. Archivos principales
 
-| Área                     | Archivos                                                                                                                               |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Migraciones              | `database/migrations/2026_11_20_00000{1..7}_*.php`, `0000{8..11}_*.php` (Etapa 1), `0000{12..17}_*.php` (Etapas 2–3), `0000{18..19}_*.php` (Etapa 4), `0000{20..21}_*.php` (Etapa 5), `0000{22..26}_*.php` (Etapa 7), `2026_11_24_00000{1..7}_*.php` (cierre del MVP) |
+| Área                     | Archivos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Migraciones              | `database/migrations/2026_11_20_00000{1..7}_*.php`, `0000{8..11}_*.php` (Etapa 1), `0000{12..17}_*.php` (Etapas 2–3), `0000{18..19}_*.php` (Etapa 4), `0000{20..21}_*.php` (Etapa 5), `0000{22..26}_*.php` (Etapa 7), `2026_11_24_00000{1..7}_*.php` (cierre del MVP)                                                                                                                                                                                                                                                                                                          |
 | Modelos                  | `app/Models/{Predio,Sector,Lote,Actividad,Auditoria,Respaldo,User}.php`, `app/Models/{Cultivo,AreaCultivo,CicloCultivo}.php` (Etapa 1), `app/Models/{UnidadMedida,EstimacionProduccion,ProduccionReal,Recurso,EstimacionRecurso,UsoRecurso}.php` (Etapas 2–3), `app/Models/{ReglaPlantacion,ReglaPlantacionAplicada}.php` (Etapa 4), `app/Models/{MapaLote,VersionMapaLote}.php` (Etapa 5), `app/Models/{MapaPredio,VersionMapaPredio,MapaSector,VersionMapaSector}.php` (Etapa 7), `app/Models/{Operario,OperarioPredio,ActividadArchivo,PredioUsuario}.php` (cierre del MVP) |
-| Servicios                | `app/Services/{AuditService,BackupService,CicloCultivoService}.php`, `app/Services/{ProduccionService,RecursoService}.php`, `app/Services/ReglasPlantacionService.php`, `app/Services/{GeoJsonService,MapaLoteService,MapaEntidadService,TrazadoPredioService}.php` (Etapas 5 y 7), `app/Services/{TrazabilidadService,OperarioService,SuperficieService}.php` (cierre del MVP) |
-| Controladores            | `app/Http/Controllers/*Controller.php`                                                                                                 |
-| Rutas                    | `routes/agrotraza.php`, `routes/web.php`, `routes/console.php`                                                                         |
-| Catálogos y presentación | `app/Support/{Catalogos,Presenters,Selectores}.php`                                                                                    |
-| Páginas Vue              | `resources/js/pages/agrotraza/**`, `resources/js/pages/Dashboard.vue`                                                                  |
-| Navegación               | `resources/js/components/AppSidebar.vue`, `resources/js/components/NavMain.vue`                                                        |
-| Reporte imprimible       | `resources/views/reportes/trazabilidad.blade.php`                                                                                      |
-| Datos demo               | `database/seeders/DatabaseSeeder.php`                                                                                                  |
+| Servicios                | `app/Services/{AuditService,BackupService,CicloCultivoService}.php`, `app/Services/{ProduccionService,RecursoService}.php`, `app/Services/ReglasPlantacionService.php`, `app/Services/{GeoJsonService,MapaLoteService,MapaEntidadService,TrazadoPredioService}.php` (Etapas 5 y 7), `app/Services/{TrazabilidadService,OperarioService,SuperficieService}.php` (cierre del MVP)                                                                                                                                                                                                |
+| Controladores            | `app/Http/Controllers/*Controller.php`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Rutas                    | `routes/agrotraza.php`, `routes/web.php`, `routes/console.php`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Catálogos y presentación | `app/Support/{Catalogos,Presenters,Selectores}.php`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Páginas Vue              | `resources/js/pages/agrotraza/**`, `resources/js/pages/Dashboard.vue`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Navegación               | `resources/js/components/AppSidebar.vue`, `resources/js/components/NavMain.vue`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Reporte imprimible       | `resources/views/reportes/trazabilidad.blade.php`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Datos demo               | `database/seeders/DatabaseSeeder.php`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ## 11. Etapa 1 — cultivos, áreas y ciclos agrícolas
 
@@ -218,11 +218,11 @@ Antes de migrar se creó el respaldo de seguridad `backups/agrotraza_2026_11_20_
 
 ### Migraciones incrementales
 
-| Migración | Cambio | Reversibilidad |
-| --- | --- | --- |
-| `2026_11_20_000012_create_unidades_medida_table.php` | Crea `unidades_medida` con símbolo único | `dropIfExists('unidades_medida')` |
-| `2026_11_20_000013_create_estimaciones_produccion_table.php` | Crea snapshots de estimación por ciclo | `dropIfExists('estimaciones_produccion')` |
-| `2026_11_20_000014_create_producciones_reales_table.php` | Crea cosechas parciales por ciclo | `dropIfExists('producciones_reales')` |
+| Migración                                                    | Cambio                                   | Reversibilidad                            |
+| ------------------------------------------------------------ | ---------------------------------------- | ----------------------------------------- |
+| `2026_11_20_000012_create_unidades_medida_table.php`         | Crea `unidades_medida` con símbolo único | `dropIfExists('unidades_medida')`         |
+| `2026_11_20_000013_create_estimaciones_produccion_table.php` | Crea snapshots de estimación por ciclo   | `dropIfExists('estimaciones_produccion')` |
+| `2026_11_20_000014_create_producciones_reales_table.php`     | Crea cosechas parciales por ciclo        | `dropIfExists('producciones_reales')`     |
 
 No se ejecutó `migrate:fresh`; las tres migraciones se aplicaron con `php artisan migrate --force`.
 
@@ -244,11 +244,11 @@ No se ejecutó `migrate:fresh`; las tres migraciones se aplicaron con `php artis
 
 ### Migraciones incrementales
 
-| Migración | Cambio | Reversibilidad |
-| --- | --- | --- |
-| `2026_11_20_000015_create_recursos_table.php` | Crea catálogo de recursos | `dropIfExists('recursos')` |
+| Migración                                                 | Cambio                                           | Reversibilidad                         |
+| --------------------------------------------------------- | ------------------------------------------------ | -------------------------------------- |
+| `2026_11_20_000015_create_recursos_table.php`             | Crea catálogo de recursos                        | `dropIfExists('recursos')`             |
 | `2026_11_20_000016_create_estimaciones_recurso_table.php` | Crea snapshots de estimación por ciclo y recurso | `dropIfExists('estimaciones_recurso')` |
-| `2026_11_20_000017_create_usos_recurso_table.php` | Crea consumos reales por ciclo y recurso | `dropIfExists('usos_recurso')` |
+| `2026_11_20_000017_create_usos_recurso_table.php`         | Crea consumos reales por ciclo y recurso         | `dropIfExists('usos_recurso')`         |
 
 ### Decisiones y límites
 
@@ -270,9 +270,9 @@ No se ejecutó `migrate:fresh`; las tres migraciones se aplicaron con `php artis
 
 ### Migraciones y semilla
 
-| Migración | Cambio | Reversibilidad |
-| --- | --- | --- |
-| `2026_11_20_000018_create_reglas_plantacion_table.php` | Crea catálogo de reglas | `dropIfExists('reglas_plantacion')` |
+| Migración                                                        | Cambio                       | Reversibilidad                                |
+| ---------------------------------------------------------------- | ---------------------------- | --------------------------------------------- |
+| `2026_11_20_000018_create_reglas_plantacion_table.php`           | Crea catálogo de reglas      | `dropIfExists('reglas_plantacion')`           |
 | `2026_11_20_000019_create_reglas_plantacion_aplicadas_table.php` | Crea historial de aplicación | `dropIfExists('reglas_plantacion_aplicadas')` |
 
 `ReglaPlantacionSeeder` cargó únicamente dos reglas estructurales: `cronologia` como error y `requiere_responsable` como advertencia. **No se cargan umbrales numéricos predeterminados**; el administrador decide si crea reglas de superficie o duración y qué valores usar. El seeder se ejecuta desde `DatabaseSeeder` y también puede ejecutarse de forma aislada.
@@ -296,9 +296,9 @@ No se ejecutó `migrate:fresh`; las tres migraciones se aplicaron con `php artis
 
 ### Migraciones
 
-| Migración | Cambio | Reversibilidad |
-| --- | --- | --- |
-| `2026_11_20_000020_create_mapas_lote_table.php` | Crea `mapas_lote`, un mapa por lote | `dropIfExists('mapas_lote')` |
+| Migración                                                | Cambio                                     | Reversibilidad                        |
+| -------------------------------------------------------- | ------------------------------------------ | ------------------------------------- |
+| `2026_11_20_000020_create_mapas_lote_table.php`          | Crea `mapas_lote`, un mapa por lote        | `dropIfExists('mapas_lote')`          |
 | `2026_11_20_000021_create_versiones_mapa_lote_table.php` | Crea `versiones_mapa_lote` con FK nullable | `dropIfExists('versiones_mapa_lote')` |
 
 Se instalaron las dependencias `leaflet`, `leaflet-draw`, `@types/leaflet` y `@types/leaflet-draw`. No se agregaron extensiones espaciales a PHP ni a la base de datos: no hay columnas `geometry`, índices GiST ni funciones PostGIS.
@@ -324,13 +324,13 @@ Se instalaron las dependencias `leaflet`, `leaflet-draw`, `@types/leaflet` y `@t
 
 ### Migraciones incrementales
 
-| Migración | Cambio | Reversibilidad |
-| --- | --- | --- |
-| `2026_11_20_000022_add_superficie_to_sectores_table.php` | Añade `sectores.superficie` nullable | Elimina la columna |
-| `2026_11_20_000023_create_mapas_predio_table.php` | Crea geometría vigente del predio | `dropIfExists('mapas_predio')` |
-| `2026_11_20_000024_create_versiones_mapa_predio_table.php` | Crea historial del perímetro | `dropIfExists('versiones_mapa_predio')` |
-| `2026_11_20_000025_create_mapas_sector_table.php` | Crea geometría vigente del sector | `dropIfExists('mapas_sector')` |
-| `2026_11_20_000026_create_versiones_mapa_sector_table.php` | Crea historial del sector | `dropIfExists('versiones_mapa_sector')` |
+| Migración                                                  | Cambio                               | Reversibilidad                          |
+| ---------------------------------------------------------- | ------------------------------------ | --------------------------------------- |
+| `2026_11_20_000022_add_superficie_to_sectores_table.php`   | Añade `sectores.superficie` nullable | Elimina la columna                      |
+| `2026_11_20_000023_create_mapas_predio_table.php`          | Crea geometría vigente del predio    | `dropIfExists('mapas_predio')`          |
+| `2026_11_20_000024_create_versiones_mapa_predio_table.php` | Crea historial del perímetro         | `dropIfExists('versiones_mapa_predio')` |
+| `2026_11_20_000025_create_mapas_sector_table.php`          | Crea geometría vigente del sector    | `dropIfExists('mapas_sector')`          |
+| `2026_11_20_000026_create_versiones_mapa_sector_table.php` | Crea historial del sector            | `dropIfExists('versiones_mapa_sector')` |
 
 Se aplicaron con `php artisan migrate --force` sobre la base existente, sin `migrate:fresh`, sin borrar tablas ni datos previos.
 
@@ -352,15 +352,15 @@ Ambas modalidades producen el mismo `FeatureCollection`. La metadata del sobre d
 
 ```json
 {
-  "type": "FeatureCollection",
-  "metadata": {
-    "modalidad": "plano",
-    "crs": "local-m",
-    "unidad": "m",
-    "proveedor": null,
-    "escala_visual": { "px_por_m": 2 }
-  },
-  "features": []
+    "type": "FeatureCollection",
+    "metadata": {
+        "modalidad": "plano",
+        "crs": "local-m",
+        "unidad": "m",
+        "proveedor": null,
+        "escala_visual": { "px_por_m": 2 }
+    },
+    "features": []
 }
 ```
 
@@ -372,7 +372,7 @@ Ambas modalidades producen el mismo `FeatureCollection`. La metadata del sobre d
 
 ### Modo geográfico
 
-`SuperficieGeografica.vue` carga Leaflet y Leaflet.draw de forma diferida, dibuja sobre teselas (OSM por defecto, URL configurable) y permite editar y eliminar polígonos. Mantiene `showArea: false` y el *shim* `leaflet-draw-compat.ts` antes de la importación de `leaflet-draw`. El cálculo de área sigue siendo esférico sobre `CRS84`.
+`SuperficieGeografica.vue` carga Leaflet y Leaflet.draw de forma diferida, dibuja sobre teselas (OSM por defecto, URL configurable) y permite editar y eliminar polígonos. Mantiene `showArea: false` y el _shim_ `leaflet-draw-compat.ts` antes de la importación de `leaflet-draw`. El cálculo de área sigue siendo esférico sobre `CRS84`.
 
 ### Modo plano 2D
 
@@ -419,16 +419,16 @@ No se crearon tablas ni migraciones nuevas: la metadata vive en el JSON existent
 
 ### Migraciones incrementales
 
-| Migración | Cambio | Reversibilidad |
-| --- | --- | --- |
-| `2026_11_24_000001_create_operarios_table.php` | Padrón de ejecutores sin cuenta | `dropIfExists('operarios')` |
-| `2026_11_24_000002_create_operario_predio_table.php` | Vigencia por predio y fecha | `dropIfExists('operario_predio')` |
-| `2026_11_24_000003_add_evento_fields_to_actividades_table.php` | Hora, ejecutor, cantidad, unidad, resultado y evaluador | Elimina las columnas |
-| `2026_11_24_000004_create_actividad_archivos_table.php` | Adjuntos de actividades | `dropIfExists('actividad_archivos')` |
-| `2026_11_24_000005_add_contexto_to_auditorias_table.php` | Autor de corrección, lote, actividad, motivo y valores | Elimina las columnas |
-| `2026_11_24_000006_create_predio_usuario_table.php` | Asignación opcional de propietarios a predios | `dropIfExists('predio_usuario')` |
-| `2026_11_24_000007_add_temporada_to_ciclos_cultivo_table.php` | Temporada por ciclo | Elimina la columna |
-| `2026_11_24_000008_backfill_predio_usuario_from_propietario.php` | Pasa a `predio_usuario` sólo los dueños históricos con nombre único | Elimina esas asignaciones |
+| Migración                                                        | Cambio                                                              | Reversibilidad                       |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------ |
+| `2026_11_24_000001_create_operarios_table.php`                   | Padrón de ejecutores sin cuenta                                     | `dropIfExists('operarios')`          |
+| `2026_11_24_000002_create_operario_predio_table.php`             | Vigencia por predio y fecha                                         | `dropIfExists('operario_predio')`    |
+| `2026_11_24_000003_add_evento_fields_to_actividades_table.php`   | Hora, ejecutor, cantidad, unidad, resultado y evaluador             | Elimina las columnas                 |
+| `2026_11_24_000004_create_actividad_archivos_table.php`          | Adjuntos de actividades                                             | `dropIfExists('actividad_archivos')` |
+| `2026_11_24_000005_add_contexto_to_auditorias_table.php`         | Autor de corrección, lote, actividad, motivo y valores              | Elimina las columnas                 |
+| `2026_11_24_000006_create_predio_usuario_table.php`              | Asignación opcional de propietarios a predios                       | `dropIfExists('predio_usuario')`     |
+| `2026_11_24_000007_add_temporada_to_ciclos_cultivo_table.php`    | Temporada por ciclo                                                 | Elimina la columna                   |
+| `2026_11_24_000008_backfill_predio_usuario_from_propietario.php` | Pasa a `predio_usuario` sólo los dueños históricos con nombre único | Elimina esas asignaciones            |
 
 ### Prueba integral
 

@@ -97,17 +97,25 @@ const puedeGestionar = esGestor(role);
             <section class="agro-panel p-5 lg:col-span-2">
                 <div class="mb-4 flex items-center justify-between">
                     <div>
-                        <h2 class="text-base font-semibold">Actividades recientes</h2>
+                        <h2 class="text-base font-semibold">
+                            Actividades recientes
+                        </h2>
                         <p class="text-xs text-muted-foreground">
                             Últimos registros cronológicos del sistema
                         </p>
                     </div>
-                    <Link href="/actividades" class="text-xs font-medium text-primary hover:underline">
+                    <Link
+                        href="/actividades"
+                        class="text-xs font-medium text-primary hover:underline"
+                    >
                         Ver todas
                     </Link>
                 </div>
 
-                <div v-if="props.actividadesRecientes.length" class="overflow-x-auto">
+                <div
+                    v-if="props.actividadesRecientes.length"
+                    class="overflow-x-auto"
+                >
                     <table class="agro-table">
                         <thead>
                             <tr class="border-b border-border/70">
@@ -123,54 +131,87 @@ const puedeGestionar = esGestor(role);
                                 :key="actividad.id"
                                 class="border-b border-border/50 last:border-0"
                             >
-                                <td class="agro-td whitespace-nowrap">{{ actividad.fecha_formato }}</td>
-                                <td class="agro-td">{{ actividad.tipo_label }}</td>
-                                <td class="agro-td text-muted-foreground">{{ actividad.lote_nombre }}</td>
-                                <td class="agro-td text-muted-foreground">{{ actividad.responsable }}</td>
+                                <td class="agro-td whitespace-nowrap">
+                                    {{ actividad.fecha_formato }}
+                                </td>
+                                <td class="agro-td">
+                                    {{ actividad.tipo_label }}
+                                </td>
+                                <td class="agro-td text-muted-foreground">
+                                    {{ actividad.lote_nombre }}
+                                </td>
+                                <td class="agro-td text-muted-foreground">
+                                    {{ actividad.responsable }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <p v-else class="py-8 text-center text-sm text-muted-foreground">
+                <p
+                    v-else
+                    class="py-8 text-center text-sm text-muted-foreground"
+                >
                     Aún no hay actividades registradas.
                 </p>
             </section>
 
             <div class="flex flex-col gap-4">
                 <section class="agro-panel p-5">
-                    <h2 class="mb-4 text-base font-semibold">Actividades por tipo</h2>
+                    <h2 class="mb-4 text-base font-semibold">
+                        Actividades por tipo
+                    </h2>
                     <ul class="space-y-3">
                         <li
                             v-for="item in props.porTipo"
                             :key="item.tipo"
                             class="flex items-center justify-between gap-3 text-sm"
                         >
-                            <span class="text-muted-foreground">{{ item.label }}</span>
+                            <span class="text-muted-foreground">{{
+                                item.label
+                            }}</span>
                             <span class="font-semibold">{{ item.total }}</span>
                         </li>
                     </ul>
                 </section>
 
                 <section class="agro-panel p-5">
-                    <h2 class="mb-3 text-base font-semibold">Accesos rápidos</h2>
+                    <h2 class="mb-3 text-base font-semibold">
+                        Accesos rápidos
+                    </h2>
                     <div class="grid grid-cols-2 gap-2">
                         <Link href="/predios">
-                            <Button variant="outline" size="sm" class="w-full justify-start">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                class="w-full justify-start"
+                            >
                                 <MapPinned /> Predios
                             </Button>
                         </Link>
                         <Link href="/lotes">
-                            <Button variant="outline" size="sm" class="w-full justify-start">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                class="w-full justify-start"
+                            >
                                 <Sprout /> Lotes
                             </Button>
                         </Link>
                         <Link href="/reportes">
-                            <Button variant="outline" size="sm" class="w-full justify-start">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                class="w-full justify-start"
+                            >
                                 <FileBarChart /> Reportes
                             </Button>
                         </Link>
                         <Link href="/historial">
-                            <Button variant="outline" size="sm" class="w-full justify-start">
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                class="w-full justify-start"
+                            >
                                 <CalendarDays /> Historial
                             </Button>
                         </Link>
@@ -185,10 +226,13 @@ const puedeGestionar = esGestor(role);
                     <template v-if="props.ultimoRespaldo">
                         <p class="text-sm">{{ props.ultimoRespaldo.fecha }}</p>
                         <p class="text-xs text-muted-foreground">
-                            {{ props.ultimoRespaldo.responsable }} · {{ props.ultimoRespaldo.estado_label }}
+                            {{ props.ultimoRespaldo.responsable }} ·
+                            {{ props.ultimoRespaldo.estado_label }}
                         </p>
                     </template>
-                    <p v-else class="text-sm text-muted-foreground">No hay respaldos registrados.</p>
+                    <p v-else class="text-sm text-muted-foreground">
+                        No hay respaldos registrados.
+                    </p>
                 </section>
             </div>
         </div>

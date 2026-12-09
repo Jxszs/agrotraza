@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { ArrowLeft, Download, FileBarChart, Pencil, Printer } from '@lucide/vue';
+import {
+    ArrowLeft,
+    Download,
+    FileBarChart,
+    Pencil,
+    Printer,
+} from '@lucide/vue';
 import EmptyState from '@/components/agrotraza/EmptyState.vue';
 import PageHeader from '@/components/agrotraza/PageHeader.vue';
 import StatusBadge from '@/components/agrotraza/StatusBadge.vue';
@@ -21,7 +27,13 @@ defineOptions({
 
 const props = defineProps<{
     predio: Predio;
-    sectores: { id: number; nombre: string; descripcion: string | null; superficie: number | null; lotes: Lote[] }[];
+    sectores: {
+        id: number;
+        nombre: string;
+        descripcion: string | null;
+        superficie: number | null;
+        lotes: Lote[];
+    }[];
     actividades: Actividad[];
 }>();
 
@@ -32,21 +44,37 @@ const puedeGestionar = esGestor(usePage().props.auth.user.role);
     <Head :title="props.predio.nombre" />
 
     <div class="p-4 md:p-6">
-        <PageHeader :title="props.predio.nombre" description="Detalle y estructura del predio.">
+        <PageHeader
+            :title="props.predio.nombre"
+            description="Detalle y estructura del predio."
+        >
             <template #actions>
                 <Link href="/predios">
-                    <Button variant="outline" size="sm"><ArrowLeft /> Volver</Button>
+                    <Button variant="outline" size="sm"
+                        ><ArrowLeft /> Volver</Button
+                    >
                 </Link>
                 <Link :href="`/reportes?predio_id=${props.predio.id}`">
-                    <Button variant="outline" size="sm"><FileBarChart /> Ver reporte</Button>
+                    <Button variant="outline" size="sm"
+                        ><FileBarChart /> Ver reporte</Button
+                    >
                 </Link>
-                <Link :href="`/reportes/exportar-csv?predio_id=${props.predio.id}`">
-                    <Button variant="outline" size="sm"><Download /> Descargar CSV</Button>
+                <Link
+                    :href="`/reportes/exportar-csv?predio_id=${props.predio.id}`"
+                >
+                    <Button variant="outline" size="sm"
+                        ><Download /> Descargar CSV</Button
+                    >
                 </Link>
                 <Link :href="`/reportes/imprimir?predio_id=${props.predio.id}`">
-                    <Button variant="outline" size="sm"><Printer /> Imprimir</Button>
+                    <Button variant="outline" size="sm"
+                        ><Printer /> Imprimir</Button
+                    >
                 </Link>
-                <Link v-if="puedeGestionar" :href="`/predios/${props.predio.id}/edit`">
+                <Link
+                    v-if="puedeGestionar"
+                    :href="`/predios/${props.predio.id}/edit`"
+                >
                     <Button size="sm"><Pencil /> Editar</Button>
                 </Link>
             </template>
@@ -54,15 +82,23 @@ const puedeGestionar = esGestor(usePage().props.auth.user.role);
 
         <div class="grid gap-4 lg:grid-cols-3">
             <Card class="lg:col-span-1">
-                <CardHeader><CardTitle class="text-base">Información general</CardTitle></CardHeader>
+                <CardHeader
+                    ><CardTitle class="text-base"
+                        >Información general</CardTitle
+                    ></CardHeader
+                >
                 <CardContent class="space-y-3 text-sm">
                     <div class="flex justify-between gap-4">
                         <span class="text-muted-foreground">Propietario</span>
-                        <span class="text-right font-medium">{{ props.predio.propietario }}</span>
+                        <span class="text-right font-medium">{{
+                            props.predio.propietario
+                        }}</span>
                     </div>
                     <div class="flex justify-between gap-4">
                         <span class="text-muted-foreground">Ubicación</span>
-                        <span class="text-right">{{ props.predio.ubicacion ?? '—' }}</span>
+                        <span class="text-right">{{
+                            props.predio.ubicacion ?? '—'
+                        }}</span>
                     </div>
                     <div class="flex justify-between gap-4">
                         <span class="text-muted-foreground">Superficie</span>
@@ -76,24 +112,42 @@ const puedeGestionar = esGestor(usePage().props.auth.user.role);
                         />
                     </div>
                     <div class="flex justify-between gap-4">
-                        <span class="text-muted-foreground">Sectores / lotes</span>
-                        <span>{{ props.predio.sectores_count }} / {{ props.predio.lotes_count }}</span>
+                        <span class="text-muted-foreground"
+                            >Sectores / lotes</span
+                        >
+                        <span
+                            >{{ props.predio.sectores_count }} /
+                            {{ props.predio.lotes_count }}</span
+                        >
                     </div>
                 </CardContent>
             </Card>
 
             <Card class="lg:col-span-2">
-                <CardHeader><CardTitle class="text-base">Sectores y lotes</CardTitle></CardHeader>
+                <CardHeader
+                    ><CardTitle class="text-base"
+                        >Sectores y lotes</CardTitle
+                    ></CardHeader
+                >
                 <CardContent>
                     <div v-if="props.sectores.length" class="space-y-4">
-                        <div v-for="sector in props.sectores" :key="sector.id" class="rounded-lg border border-border/70 p-4">
+                        <div
+                            v-for="sector in props.sectores"
+                            :key="sector.id"
+                            class="rounded-lg border border-border/70 p-4"
+                        >
                             <div class="mb-2 flex items-center justify-between">
                                 <h3 class="font-medium">{{ sector.nombre }}</h3>
                                 <span class="text-xs text-muted-foreground">
-                                    {{ sector.lotes.length }} lotes · {{ sector.superficie?.toFixed(2) ?? '—' }} ha estimadas
+                                    {{ sector.lotes.length }} lotes ·
+                                    {{ sector.superficie?.toFixed(2) ?? '—' }}
+                                    ha estimadas
                                 </span>
                             </div>
-                            <p v-if="sector.descripcion" class="mb-3 text-xs text-muted-foreground">
+                            <p
+                                v-if="sector.descripcion"
+                                class="mb-3 text-xs text-muted-foreground"
+                            >
                                 {{ sector.descripcion }}
                             </p>
                             <div class="flex flex-wrap gap-2">
@@ -105,19 +159,30 @@ const puedeGestionar = esGestor(usePage().props.auth.user.role);
                                 >
                                     {{ lote.nombre }} · {{ lote.estado_label }}
                                 </Link>
-                                <span v-if="!sector.lotes.length" class="text-xs text-muted-foreground">
+                                <span
+                                    v-if="!sector.lotes.length"
+                                    class="text-xs text-muted-foreground"
+                                >
                                     Sin lotes registrados.
                                 </span>
                             </div>
                         </div>
                     </div>
-                    <EmptyState v-else title="Sin sectores" description="Este predio aún no tiene sectores registrados." />
+                    <EmptyState
+                        v-else
+                        title="Sin sectores"
+                        description="Este predio aún no tiene sectores registrados."
+                    />
                 </CardContent>
             </Card>
         </div>
 
         <Card class="mt-4">
-            <CardHeader><CardTitle class="text-base">Últimas actividades del predio</CardTitle></CardHeader>
+            <CardHeader
+                ><CardTitle class="text-base"
+                    >Últimas actividades del predio</CardTitle
+                ></CardHeader
+            >
             <CardContent>
                 <div v-if="props.actividades.length" class="overflow-x-auto">
                     <table class="agro-table">
@@ -131,17 +196,35 @@ const puedeGestionar = esGestor(usePage().props.auth.user.role);
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="actividad in props.actividades" :key="actividad.id" class="border-b border-border/50">
-                                <td class="agro-td whitespace-nowrap">{{ actividad.fecha_formato }}</td>
-                                <td class="agro-td">{{ actividad.tipo_label }}</td>
-                                <td class="agro-td">{{ actividad.lote_nombre }}</td>
-                                <td class="agro-td">{{ actividad.responsable }}</td>
-                                <td class="agro-td">{{ actividad.operario }}</td>
+                            <tr
+                                v-for="actividad in props.actividades"
+                                :key="actividad.id"
+                                class="border-b border-border/50"
+                            >
+                                <td class="agro-td whitespace-nowrap">
+                                    {{ actividad.fecha_formato }}
+                                </td>
+                                <td class="agro-td">
+                                    {{ actividad.tipo_label }}
+                                </td>
+                                <td class="agro-td">
+                                    {{ actividad.lote_nombre }}
+                                </td>
+                                <td class="agro-td">
+                                    {{ actividad.responsable }}
+                                </td>
+                                <td class="agro-td">
+                                    {{ actividad.operario }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <EmptyState v-else title="Sin actividades" description="No hay actividades registradas en este predio." />
+                <EmptyState
+                    v-else
+                    title="Sin actividades"
+                    description="No hay actividades registradas en este predio."
+                />
             </CardContent>
         </Card>
     </div>

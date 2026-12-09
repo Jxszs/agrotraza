@@ -43,34 +43,70 @@ function guardar(): void {
 </script>
 
 <template>
-    <Head :title="esEdicion ? 'Editar unidad de medida' : 'Nueva unidad de medida'" />
+    <Head
+        :title="
+            esEdicion ? 'Editar unidad de medida' : 'Nueva unidad de medida'
+        "
+    />
 
     <div class="mx-auto max-w-3xl p-4 md:p-6">
         <PageHeader
-            :title="esEdicion ? 'Editar unidad de medida' : 'Nueva unidad de medida'"
+            :title="
+                esEdicion ? 'Editar unidad de medida' : 'Nueva unidad de medida'
+            "
             description="El factor indica cuántas unidades base equivalen a una unidad de este tipo. Ejemplo: 1 t = 1000 kg."
         >
             <template #actions>
                 <Link href="/unidades-medida">
-                    <Button variant="outline" size="sm"><ArrowLeft /> Volver</Button>
+                    <Button variant="outline" size="sm"
+                        ><ArrowLeft /> Volver</Button
+                    >
                 </Link>
             </template>
         </PageHeader>
 
         <Card>
-            <CardHeader><CardTitle class="text-base">Datos de la unidad</CardTitle></CardHeader>
+            <CardHeader
+                ><CardTitle class="text-base"
+                    >Datos de la unidad</CardTitle
+                ></CardHeader
+            >
             <CardContent>
                 <form class="space-y-5" @submit.prevent="guardar">
                     <div class="agro-form-grid">
-                        <FormField label="Nombre" required :error="form.errors.nombre">
-                            <Input v-model="form.nombre" placeholder="Ej. Tonelada métrica" />
+                        <FormField
+                            label="Nombre"
+                            required
+                            :error="form.errors.nombre"
+                        >
+                            <Input
+                                v-model="form.nombre"
+                                placeholder="Ej. Tonelada métrica"
+                            />
                         </FormField>
-                        <FormField label="Símbolo" required :error="form.errors.simbolo">
+                        <FormField
+                            label="Símbolo"
+                            required
+                            :error="form.errors.simbolo"
+                        >
                             <Input v-model="form.simbolo" placeholder="Ej. t" />
                         </FormField>
-                        <FormField label="Tipo" required :error="form.errors.tipo">
-                            <select v-model="form.tipo" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none">
-                                <option v-for="opcion in props.tipos" :key="opcion.value" :value="opcion.value">{{ opcion.label }}</option>
+                        <FormField
+                            label="Tipo"
+                            required
+                            :error="form.errors.tipo"
+                        >
+                            <select
+                                v-model="form.tipo"
+                                class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none"
+                            >
+                                <option
+                                    v-for="opcion in props.tipos"
+                                    :key="opcion.value"
+                                    :value="opcion.value"
+                                >
+                                    {{ opcion.label }}
+                                </option>
                             </select>
                         </FormField>
                         <FormField
@@ -79,18 +115,40 @@ function guardar(): void {
                             hint="kg para masa, L para volumen, und para unidades."
                             :error="form.errors.factor_base"
                         >
-                            <Input v-model="form.factor_base" type="number" step="0.000001" min="0.000001" />
+                            <Input
+                                v-model="form.factor_base"
+                                type="number"
+                                step="0.000001"
+                                min="0.000001"
+                            />
                         </FormField>
                     </div>
 
                     <label class="flex items-center gap-2 text-sm">
-                        <input v-model="form.activo" type="checkbox" class="size-4 rounded border-input" />
+                        <input
+                            v-model="form.activo"
+                            type="checkbox"
+                            class="size-4 rounded border-input"
+                        />
                         Unidad activa para nuevos registros
                     </label>
 
-                    <div class="flex justify-end gap-2 border-t border-border/60 pt-4">
-                        <Link href="/unidades-medida"><Button type="button" variant="ghost">Cancelar</Button></Link>
-                        <Button type="submit" :disabled="form.processing"><Save /> {{ esEdicion ? 'Guardar cambios' : 'Registrar unidad' }}</Button>
+                    <div
+                        class="flex justify-end gap-2 border-t border-border/60 pt-4"
+                    >
+                        <Link href="/unidades-medida"
+                            ><Button type="button" variant="ghost"
+                                >Cancelar</Button
+                            ></Link
+                        >
+                        <Button type="submit" :disabled="form.processing"
+                            ><Save />
+                            {{
+                                esEdicion
+                                    ? 'Guardar cambios'
+                                    : 'Registrar unidad'
+                            }}</Button
+                        >
                     </div>
                 </form>
             </CardContent>

@@ -7,8 +7,17 @@ import PageHeader from '@/components/agrotraza/PageHeader.vue';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { etiqueta, SEVERIDADES_REGLA, TIPOS_REGLA_PLANTACION } from '@/lib/agrotraza';
-import type { CicloCultivo, Option, ReglaPlantacion, SelectOption } from '@/types';
+import {
+    etiqueta,
+    SEVERIDADES_REGLA,
+    TIPOS_REGLA_PLANTACION,
+} from '@/lib/agrotraza';
+import type {
+    CicloCultivo,
+    Option,
+    ReglaPlantacion,
+    SelectOption,
+} from '@/types';
 
 defineOptions({
     layout: {
@@ -274,11 +283,15 @@ function guardar(): void {
 
             <Card>
                 <CardHeader>
-                    <CardTitle class="text-base">Reglas de plantación activas</CardTitle>
+                    <CardTitle class="text-base"
+                        >Reglas de plantación activas</CardTitle
+                    >
                 </CardHeader>
                 <CardContent>
                     <p class="mb-3 text-xs text-muted-foreground">
-                        Estas reglas se validan en el servidor al guardar. Los errores bloquean el guardado; las advertencias se muestran después de guardar.
+                        Estas reglas se validan en el servidor al guardar. Los
+                        errores bloquean el guardado; las advertencias se
+                        muestran después de guardar.
                     </p>
                     <ul v-if="props.reglas.length" class="space-y-2">
                         <li
@@ -288,16 +301,23 @@ function guardar(): void {
                         >
                             <span class="font-medium">{{ regla.nombre }}</span>
                             <span class="text-xs text-muted-foreground">
-                                {{ etiqueta(TIPOS_REGLA_PLANTACION, regla.tipo) }}
+                                {{
+                                    etiqueta(TIPOS_REGLA_PLANTACION, regla.tipo)
+                                }}
                             </span>
-                            <span class="text-xs text-muted-foreground">· {{ regla.parametros_label }}</span>
+                            <span class="text-xs text-muted-foreground"
+                                >· {{ regla.parametros_label }}</span
+                            >
                             <span class="ml-auto text-xs font-medium">
-                                {{ etiqueta(SEVERIDADES_REGLA, regla.severidad) }}
+                                {{
+                                    etiqueta(SEVERIDADES_REGLA, regla.severidad)
+                                }}
                             </span>
                         </li>
                     </ul>
                     <p v-else class="text-sm text-muted-foreground">
-                        No hay reglas activas. Puedes configurarlas desde Reglas de plantación.
+                        No hay reglas activas. Puedes configurarlas desde Reglas
+                        de plantación.
                     </p>
                 </CardContent>
             </Card>

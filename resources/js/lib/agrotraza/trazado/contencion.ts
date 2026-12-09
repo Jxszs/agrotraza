@@ -19,7 +19,7 @@ export function puntoEnPoligono(punto: number[], anillo: number[][]): boolean {
         const xj = anterior[0] ?? 0;
         const yj = anterior[1] ?? 0;
 
-        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) {
             dentro = !dentro;
         }
     }
@@ -27,7 +27,10 @@ export function puntoEnPoligono(punto: number[], anillo: number[][]): boolean {
     return dentro;
 }
 
-export function contiene(contenedor: FeatureTrazado | null, contenido: FeatureTrazado | null): boolean {
+export function contiene(
+    contenedor: FeatureTrazado | null,
+    contenido: FeatureTrazado | null,
+): boolean {
     if (contenedor === null || contenido === null) {
         return false;
     }
@@ -47,9 +50,15 @@ export function contiene(contenedor: FeatureTrazado | null, contenido: FeatureTr
             return false;
         }
 
-        const medio = [(actual[0] + siguiente[0]) / 2, (actual[1] + siguiente[1]) / 2];
+        const medio = [
+            (actual[0] + siguiente[0]) / 2,
+            (actual[1] + siguiente[1]) / 2,
+        ];
 
-        if (!puntoEnPoligono(actual, exterior) || !puntoEnPoligono(medio, exterior)) {
+        if (
+            !puntoEnPoligono(actual, exterior) ||
+            !puntoEnPoligono(medio, exterior)
+        ) {
             return false;
         }
     }
@@ -61,14 +70,21 @@ export function clavesInvalidas(features: FeatureTrazado[]): string[] {
     const perimetro = featurePorClave(features, 'predio');
     const invalidas: string[] = [];
 
-    for (const sector of features.filter((feature) => feature.properties.tipo === 'sector')) {
+    for (const sector of features.filter(
+        (feature) => feature.properties.tipo === 'sector',
+    )) {
         if (!contiene(perimetro, sector)) {
             invalidas.push(sector.properties.clave);
         }
     }
 
-    for (const lote of features.filter((feature) => feature.properties.tipo === 'lote')) {
-        const sector = featurePorClave(features, lote.properties.sector_clave ?? '');
+    for (const lote of features.filter(
+        (feature) => feature.properties.tipo === 'lote',
+    )) {
+        const sector = featurePorClave(
+            features,
+            lote.properties.sector_clave ?? '',
+        );
 
         if (!contiene(sector, lote) || !contiene(perimetro, lote)) {
             invalidas.push(lote.properties.clave);

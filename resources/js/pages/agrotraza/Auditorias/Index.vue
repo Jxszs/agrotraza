@@ -21,7 +21,12 @@ defineOptions({
 const props = defineProps<{
     auditorias: Paginated<Auditoria>;
     usuarios: SelectOption[];
-    filtros: { user_id?: string; entidad?: string; fecha_desde?: string; fecha_hasta?: string };
+    filtros: {
+        user_id?: string;
+        entidad?: string;
+        fecha_desde?: string;
+        fecha_hasta?: string;
+    };
 }>();
 
 const filtros = reactive({
@@ -32,7 +37,11 @@ const filtros = reactive({
 });
 
 function filtrar(): void {
-    router.get('/auditorias', { ...filtros }, { preserveState: true, preserveScroll: true, replace: true });
+    router.get(
+        '/auditorias',
+        { ...filtros },
+        { preserveState: true, preserveScroll: true, replace: true },
+    );
 }
 
 function limpiar(): void {
@@ -49,7 +58,10 @@ function resumen(valores: Record<string, unknown> | null): string {
     }
 
     return Object.entries(valores)
-        .map(([clave, valor]) => `${clave}: ${typeof valor === 'object' ? JSON.stringify(valor) : String(valor)}`)
+        .map(
+            ([clave, valor]) =>
+                `${clave}: ${typeof valor === 'object' ? JSON.stringify(valor) : String(valor)}`,
+        )
         .join(' · ');
 }
 </script>
@@ -63,7 +75,9 @@ function resumen(valores: Record<string, unknown> | null): string {
             description="Registro de usuarios, acciones, fechas y valores anteriores y nuevos."
         >
             <template #actions>
-                <span class="flex items-center gap-2 rounded-md border border-border/70 px-3 py-1.5 text-xs text-muted-foreground">
+                <span
+                    class="flex items-center gap-2 rounded-md border border-border/70 px-3 py-1.5 text-xs text-muted-foreground"
+                >
                     <ShieldCheck class="size-4" /> Trazabilidad activa
                 </span>
             </template>
@@ -72,32 +86,58 @@ function resumen(valores: Record<string, unknown> | null): string {
         <div class="agro-panel mb-4 p-4">
             <form class="agro-filter-grid" @submit.prevent="filtrar">
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Usuario</label>
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Usuario</label
+                    >
                     <select
                         v-model="filtros.user_id"
                         class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                         <option value="">Todos</option>
-                        <option v-for="usuario in props.usuarios" :key="usuario.value" :value="usuario.value">
+                        <option
+                            v-for="usuario in props.usuarios"
+                            :key="usuario.value"
+                            :value="usuario.value"
+                        >
                             {{ usuario.label }}
                         </option>
                     </select>
                 </div>
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Entidad</label>
-                    <Input v-model="filtros.entidad" placeholder="Predio, Lote, Actividad..." @keyup.enter="filtrar" />
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Entidad</label
+                    >
+                    <Input
+                        v-model="filtros.entidad"
+                        placeholder="Predio, Lote, Actividad..."
+                        @keyup.enter="filtrar"
+                    />
                 </div>
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Desde</label>
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Desde</label
+                    >
                     <Input v-model="filtros.fecha_desde" type="date" />
                 </div>
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Hasta</label>
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Hasta</label
+                    >
                     <Input v-model="filtros.fecha_hasta" type="date" />
                 </div>
                 <div class="flex items-end gap-2">
                     <Button type="submit" size="sm"><Search /> Filtrar</Button>
-                    <Button type="button" size="sm" variant="ghost" @click="limpiar">Limpiar</Button>
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        @click="limpiar"
+                        >Limpiar</Button
+                    >
                 </div>
             </form>
         </div>
@@ -122,25 +162,44 @@ function resumen(valores: Record<string, unknown> | null): string {
                             :key="evento.id"
                             class="border-t border-border/60 transition-colors hover:bg-muted/30"
                         >
-                            <td class="agro-td whitespace-nowrap">{{ evento.fecha }}</td>
-                            <td class="agro-td">{{ evento.usuario }}</td>
-                            <td class="agro-td font-medium">{{ evento.accion }}</td>
-                            <td class="agro-td text-muted-foreground">
-                                {{ evento.entidad }}<span v-if="evento.entidad_id"> #{{ evento.entidad_id }}</span>
+                            <td class="agro-td whitespace-nowrap">
+                                {{ evento.fecha }}
                             </td>
-                            <td class="agro-td max-w-64 break-words text-xs text-muted-foreground">
+                            <td class="agro-td">{{ evento.usuario }}</td>
+                            <td class="agro-td font-medium">
+                                {{ evento.accion }}
+                            </td>
+                            <td class="agro-td text-muted-foreground">
+                                {{ evento.entidad
+                                }}<span v-if="evento.entidad_id">
+                                    #{{ evento.entidad_id }}</span
+                                >
+                            </td>
+                            <td
+                                class="agro-td max-w-64 text-xs break-words text-muted-foreground"
+                            >
                                 {{ resumen(evento.valores_anteriores) }}
                             </td>
-                            <td class="agro-td max-w-64 break-words text-xs text-muted-foreground">
+                            <td
+                                class="agro-td max-w-64 text-xs break-words text-muted-foreground"
+                            >
                                 {{ resumen(evento.valores_nuevos) }}
                             </td>
-                            <td class="agro-td text-xs text-muted-foreground">{{ evento.ip ?? '—' }}</td>
+                            <td class="agro-td text-xs text-muted-foreground">
+                                {{ evento.ip ?? '—' }}
+                            </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <EmptyState v-else title="Sin eventos de auditoría" description="Los cambios se registrarán automáticamente." />
-            <div class="px-4 pb-4"><Pagination :links="props.auditorias.links" /></div>
+            <EmptyState
+                v-else
+                title="Sin eventos de auditoría"
+                description="Los cambios se registrarán automáticamente."
+            />
+            <div class="px-4 pb-4">
+                <Pagination :links="props.auditorias.links" />
+            </div>
         </div>
     </div>
 </template>

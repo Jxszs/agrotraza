@@ -31,7 +31,11 @@ const filtros = reactive({
 });
 
 function filtrar(): void {
-    router.get('/usuarios', { ...filtros }, { preserveState: true, preserveScroll: true, replace: true });
+    router.get(
+        '/usuarios',
+        { ...filtros },
+        { preserveState: true, preserveScroll: true, replace: true },
+    );
 }
 
 function limpiar(): void {
@@ -41,7 +45,11 @@ function limpiar(): void {
 }
 
 function cambiarEstado(usuario: UsuarioGestion): void {
-    router.patch(`/usuarios/${usuario.id}/estado`, { activo: !usuario.activo }, { preserveScroll: true });
+    router.patch(
+        `/usuarios/${usuario.id}/estado`,
+        { activo: !usuario.activo },
+        { preserveScroll: true },
+    );
 }
 
 function eliminar(usuario: UsuarioGestion): void {
@@ -55,7 +63,10 @@ function eliminar(usuario: UsuarioGestion): void {
     <Head title="Usuarios" />
 
     <div class="p-4 md:p-6">
-        <PageHeader title="Gestión de usuarios" description="Roles mínimos: Administrador, Ingeniero Agrónomo y Propietario.">
+        <PageHeader
+            title="Gestión de usuarios"
+            description="Roles mínimos: Administrador, Ingeniero Agrónomo y Propietario."
+        >
             <template #actions>
                 <Link href="/usuarios/create">
                     <Button size="sm"><Plus /> Nuevo usuario</Button>
@@ -66,22 +77,44 @@ function eliminar(usuario: UsuarioGestion): void {
         <div class="agro-panel mb-4 p-4">
             <form class="agro-filter-grid" @submit.prevent="filtrar">
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Buscar</label>
-                    <Input v-model="filtros.q" placeholder="Nombre o correo" @keyup.enter="filtrar" />
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Buscar</label
+                    >
+                    <Input
+                        v-model="filtros.q"
+                        placeholder="Nombre o correo"
+                        @keyup.enter="filtrar"
+                    />
                 </div>
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Rol</label>
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Rol</label
+                    >
                     <select
                         v-model="filtros.role"
                         class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                         <option value="">Todos</option>
-                        <option v-for="rol in props.roles" :key="rol.value" :value="rol.value">{{ rol.label }}</option>
+                        <option
+                            v-for="rol in props.roles"
+                            :key="rol.value"
+                            :value="rol.value"
+                        >
+                            {{ rol.label }}
+                        </option>
                     </select>
                 </div>
                 <div class="flex items-end gap-2">
                     <Button type="submit" size="sm"><Search /> Filtrar</Button>
-                    <Button type="button" size="sm" variant="ghost" @click="limpiar">Limpiar</Button>
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        @click="limpiar"
+                        >Limpiar</Button
+                    >
                 </div>
             </form>
         </div>
@@ -105,35 +138,69 @@ function eliminar(usuario: UsuarioGestion): void {
                             :key="usuario.id"
                             class="border-t border-border/60 transition-colors hover:bg-muted/30"
                         >
-                            <td class="agro-td font-medium">{{ usuario.name }}</td>
-                            <td class="agro-td text-muted-foreground">{{ usuario.email }}</td>
+                            <td class="agro-td font-medium">
+                                {{ usuario.name }}
+                            </td>
+                            <td class="agro-td text-muted-foreground">
+                                {{ usuario.email }}
+                            </td>
                             <td class="agro-td">{{ usuario.role_label }}</td>
                             <td class="agro-td">
                                 <StatusBadge
-                                    :value="usuario.email_verified ? 'verificado' : 'pendiente'"
-                                    :label="usuario.email_verified ? 'Verificado' : 'Pendiente'"
+                                    :value="
+                                        usuario.email_verified
+                                            ? 'verificado'
+                                            : 'pendiente'
+                                    "
+                                    :label="
+                                        usuario.email_verified
+                                            ? 'Verificado'
+                                            : 'Pendiente'
+                                    "
                                 />
                             </td>
                             <td class="agro-td">
                                 <StatusBadge
-                                    :value="usuario.activo ? 'activo' : 'inactivo'"
-                                    :label="usuario.activo ? 'Activo' : 'Inactivo'"
+                                    :value="
+                                        usuario.activo ? 'activo' : 'inactivo'
+                                    "
+                                    :label="
+                                        usuario.activo ? 'Activo' : 'Inactivo'
+                                    "
                                 />
                             </td>
                             <td class="agro-td">
                                 <div class="flex justify-end gap-1">
-                                    <Link :href="`/usuarios/${usuario.id}/edit`">
-                                        <Button variant="ghost" size="icon-sm" title="Editar"><Pencil /></Button>
+                                    <Link
+                                        :href="`/usuarios/${usuario.id}/edit`"
+                                    >
+                                        <Button
+                                            variant="ghost"
+                                            size="icon-sm"
+                                            title="Editar"
+                                            ><Pencil
+                                        /></Button>
                                     </Link>
                                     <Button
                                         variant="ghost"
                                         size="icon-sm"
-                                        :title="usuario.activo ? 'Desactivar' : 'Activar'"
+                                        :title="
+                                            usuario.activo
+                                                ? 'Desactivar'
+                                                : 'Activar'
+                                        "
                                         @click="cambiarEstado(usuario)"
                                     >
-                                        <span class="text-xs font-bold">{{ usuario.activo ? 'Off' : 'On' }}</span>
+                                        <span class="text-xs font-bold">{{
+                                            usuario.activo ? 'Off' : 'On'
+                                        }}</span>
                                     </Button>
-                                    <Button variant="ghost" size="icon-sm" title="Eliminar" @click="eliminar(usuario)">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        title="Eliminar"
+                                        @click="eliminar(usuario)"
+                                    >
                                         <Trash2 />
                                     </Button>
                                 </div>
@@ -142,8 +209,14 @@ function eliminar(usuario: UsuarioGestion): void {
                     </tbody>
                 </table>
             </div>
-            <EmptyState v-else title="No hay usuarios" description="Crea cuentas para el equipo operativo." />
-            <div class="px-4 pb-4"><Pagination :links="props.usuarios.links" /></div>
+            <EmptyState
+                v-else
+                title="No hay usuarios"
+                description="Crea cuentas para el equipo operativo."
+            />
+            <div class="px-4 pb-4">
+                <Pagination :links="props.usuarios.links" />
+            </div>
         </div>
     </div>
 </template>

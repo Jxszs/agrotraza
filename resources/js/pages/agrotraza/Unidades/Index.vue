@@ -26,19 +26,33 @@ const props = defineProps<{
 
 const esAdmin = esAdministrador(usePage().props.auth.user.role);
 const filtros = reactive({ tipo: props.filtros.tipo ?? '' });
-const tiposMap: Record<string, string> = { masa: 'Masa', volumen: 'Volumen', unidad: 'Unidades' };
+const tiposMap: Record<string, string> = {
+    masa: 'Masa',
+    volumen: 'Volumen',
+    unidad: 'Unidades',
+};
 
 function filtrar(): void {
-    router.get('/unidades-medida', { ...filtros }, { preserveState: true, preserveScroll: true, replace: true });
+    router.get(
+        '/unidades-medida',
+        { ...filtros },
+        { preserveState: true, preserveScroll: true, replace: true },
+    );
 }
 
 function cambiarEstado(unidad: UnidadMedida): void {
-    router.patch(`/unidades-medida/${unidad.id}/estado`, { activo: !unidad.activo }, { preserveScroll: true });
+    router.patch(
+        `/unidades-medida/${unidad.id}/estado`,
+        { activo: !unidad.activo },
+        { preserveScroll: true },
+    );
 }
 
 function eliminar(unidad: UnidadMedida): void {
     if (confirm(`¿Eliminar la unidad "${unidad.nombre}"?`)) {
-        router.delete(`/unidades-medida/${unidad.id}`, { preserveScroll: true });
+        router.delete(`/unidades-medida/${unidad.id}`, {
+            preserveScroll: true,
+        });
     }
 }
 </script>
@@ -61,10 +75,22 @@ function eliminar(unidad: UnidadMedida): void {
         <div class="agro-panel mb-4 p-4">
             <form class="agro-filter-grid" @submit.prevent="filtrar">
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Tipo</label>
-                    <select v-model="filtros.tipo" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none">
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Tipo</label
+                    >
+                    <select
+                        v-model="filtros.tipo"
+                        class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none"
+                    >
                         <option value="">Todos</option>
-                        <option v-for="opcion in props.tipos" :key="opcion.value" :value="opcion.value">{{ opcion.label }}</option>
+                        <option
+                            v-for="opcion in props.tipos"
+                            :key="opcion.value"
+                            :value="opcion.value"
+                        >
+                            {{ opcion.label }}
+                        </option>
                     </select>
                 </div>
                 <div class="flex items-end gap-2">
@@ -80,29 +106,72 @@ function eliminar(unidad: UnidadMedida): void {
                         <tr>
                             <th class="agro-th">Unidad</th>
                             <th class="agro-th">Tipo</th>
-                            <th class="agro-th text-right">Factor a unidad base</th>
+                            <th class="agro-th text-right">
+                                Factor a unidad base
+                            </th>
                             <th class="agro-th">Estado</th>
                             <th class="agro-th text-right">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="unidad in props.unidades" :key="unidad.id" class="border-t border-border/60">
-                            <td class="agro-td font-medium">{{ unidad.nombre }} <span class="text-muted-foreground">({{ unidad.simbolo }})</span></td>
-                            <td class="agro-td">{{ etiqueta(tiposMap, unidad.tipo) }}</td>
-                            <td class="agro-td text-right tabular-nums">{{ unidad.factor_base }}</td>
+                        <tr
+                            v-for="unidad in props.unidades"
+                            :key="unidad.id"
+                            class="border-t border-border/60"
+                        >
+                            <td class="agro-td font-medium">
+                                {{ unidad.nombre }}
+                                <span class="text-muted-foreground"
+                                    >({{ unidad.simbolo }})</span
+                                >
+                            </td>
                             <td class="agro-td">
-                                <StatusBadge :value="unidad.activo ? 'activo' : 'inactivo'" :label="unidad.activo ? 'Activa' : 'Inactiva'" />
+                                {{ etiqueta(tiposMap, unidad.tipo) }}
+                            </td>
+                            <td class="agro-td text-right tabular-nums">
+                                {{ unidad.factor_base }}
+                            </td>
+                            <td class="agro-td">
+                                <StatusBadge
+                                    :value="
+                                        unidad.activo ? 'activo' : 'inactivo'
+                                    "
+                                    :label="
+                                        unidad.activo ? 'Activa' : 'Inactiva'
+                                    "
+                                />
                             </td>
                             <td class="agro-td">
                                 <div class="flex justify-end gap-1">
                                     <template v-if="esAdmin">
-                                        <Link :href="`/unidades-medida/${unidad.id}/edit`">
-                                            <Button variant="ghost" size="icon-sm" title="Editar"><Pencil /></Button>
+                                        <Link
+                                            :href="`/unidades-medida/${unidad.id}/edit`"
+                                        >
+                                            <Button
+                                                variant="ghost"
+                                                size="icon-sm"
+                                                title="Editar"
+                                                ><Pencil
+                                            /></Button>
                                         </Link>
-                                        <Button variant="ghost" size="sm" @click="cambiarEstado(unidad)">
-                                            {{ unidad.activo ? 'Desactivar' : 'Activar' }}
+                                        <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            @click="cambiarEstado(unidad)"
+                                        >
+                                            {{
+                                                unidad.activo
+                                                    ? 'Desactivar'
+                                                    : 'Activar'
+                                            }}
                                         </Button>
-                                        <Button variant="ghost" size="icon-sm" title="Eliminar" @click="eliminar(unidad)"><Trash2 /></Button>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon-sm"
+                                            title="Eliminar"
+                                            @click="eliminar(unidad)"
+                                            ><Trash2
+                                        /></Button>
                                     </template>
                                 </div>
                             </td>

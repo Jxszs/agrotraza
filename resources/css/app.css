@@ -152,7 +152,7 @@
     }
 
     .agro-th {
-        @apply whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground;
+        @apply px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase;
     }
 
     .agro-td {

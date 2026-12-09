@@ -8,7 +8,15 @@ const props = defineProps<{
 }>();
 
 const clases = computed(() => {
-    if (['finalizada', 'completado', 'activo', 'en_produccion', 'verificado'].includes(props.value)) {
+    if (
+        [
+            'finalizada',
+            'completado',
+            'activo',
+            'en_produccion',
+            'verificado',
+        ].includes(props.value)
+    ) {
         return 'border-transparent bg-emerald-600 text-white';
     }
 
@@ -16,7 +24,11 @@ const clases = computed(() => {
         return 'border-transparent bg-red-600 text-white';
     }
 
-    if (['registrada', 'en_proceso', 'mantenimiento', 'pendiente'].includes(props.value)) {
+    if (
+        ['registrada', 'en_proceso', 'mantenimiento', 'pendiente'].includes(
+            props.value,
+        )
+    ) {
         return 'border-transparent bg-amber-500 text-white';
     }
 

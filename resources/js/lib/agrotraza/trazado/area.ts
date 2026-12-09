@@ -7,7 +7,10 @@ function redondear(valor: number): number {
     return Math.round(valor * 100) / 100;
 }
 
-export function areaHa(feature: FeatureTrazado | null, crs: CrsTrazado): number {
+export function areaHa(
+    feature: FeatureTrazado | null,
+    crs: CrsTrazado,
+): number {
     if (feature === null) {
         return 0;
     }
@@ -50,12 +53,17 @@ export function areaHa(feature: FeatureTrazado | null, crs: CrsTrazado): number 
         const lonActual = (actual[0] * Math.PI) / 180;
         const lonSiguiente = (siguiente[0] * Math.PI) / 180;
 
-        suma += (lonSiguiente - lonActual) * (2 + Math.sin(latActual) + Math.sin(latSiguiente));
+        suma +=
+            (lonSiguiente - lonActual) *
+            (2 + Math.sin(latActual) + Math.sin(latSiguiente));
     }
 
     return redondear((Math.abs(suma) * RADIO_TIERRA_METROS ** 2) / 2 / 10000);
 }
 
-export function longitudLado(inicio: { x: number; y: number }, fin: { x: number; y: number }): number {
+export function longitudLado(
+    inicio: { x: number; y: number },
+    fin: { x: number; y: number },
+): number {
     return Math.hypot(fin.x - inicio.x, fin.y - inicio.y);
 }

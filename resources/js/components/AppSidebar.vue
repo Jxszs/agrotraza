@@ -53,18 +53,32 @@ const cultivosNavItems: NavItem[] = [
     { title: 'Cultivos', href: '/cultivos', icon: Wheat },
     { title: 'Áreas de cultivo', href: '/areas-cultivo', icon: ScanLine },
     { title: 'Ciclos de cultivo', href: '/ciclos', icon: CalendarDays },
-    { title: 'Reglas de plantación', href: '/reglas-plantacion', icon: ShieldCheck },
+    {
+        title: 'Reglas de plantación',
+        href: '/reglas-plantacion',
+        icon: ShieldCheck,
+    },
 ];
 
 const produccionNavItems: NavItem[] = [
     { title: 'Resumen de producción', href: '/produccion', icon: FileBarChart },
     ...(esAdmin
-        ? [{ title: 'Unidades de medida', href: '/unidades-medida', icon: Grid3X3 }]
+        ? [
+              {
+                  title: 'Unidades de medida',
+                  href: '/unidades-medida',
+                  icon: Grid3X3,
+              },
+          ]
         : []),
 ];
 
 const recursosNavItems: NavItem[] = [
-    { title: 'Planificación', href: '/recursos/planificacion', icon: ClipboardList },
+    {
+        title: 'Planificación',
+        href: '/recursos/planificacion',
+        icon: ClipboardList,
+    },
     { title: 'Catálogo de recursos', href: '/recursos', icon: Package },
 ];
 

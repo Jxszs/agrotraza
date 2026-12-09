@@ -72,7 +72,9 @@ function alCambiarLote(): void {
 }
 
 function alCambiarOperario(): void {
-    const seleccionado = props.operarios.find((item) => item.value.toString() === form.operario_id);
+    const seleccionado = props.operarios.find(
+        (item) => item.value.toString() === form.operario_id,
+    );
 
     if (seleccionado) {
         form.operario = seleccionado.label;
@@ -213,7 +215,9 @@ function guardar(): void {
                                 class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none"
                                 @change="alCambiarOperario"
                             >
-                                <option value="">Sin operario del padrón</option>
+                                <option value="">
+                                    Sin operario del padrón
+                                </option>
                                 <option
                                     v-for="operario in props.operarios"
                                     :key="operario.value"
@@ -240,7 +244,12 @@ function guardar(): void {
                             :required="esRiego"
                             :error="form.errors.cantidad"
                         >
-                            <Input v-model="form.cantidad" type="number" step="0.0001" min="0" />
+                            <Input
+                                v-model="form.cantidad"
+                                type="number"
+                                step="0.0001"
+                                min="0"
+                            />
                         </FormField>
                         <FormField
                             v-if="esRiego || esControlCalidad"
@@ -253,7 +262,11 @@ function guardar(): void {
                                 class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none"
                             >
                                 <option value="">Seleccione</option>
-                                <option v-for="unidad in props.unidades" :key="unidad.value" :value="unidad.value">
+                                <option
+                                    v-for="unidad in props.unidades"
+                                    :key="unidad.value"
+                                    :value="unidad.value"
+                                >
                                     {{ unidad.label }}
                                 </option>
                             </select>
@@ -269,7 +282,11 @@ function guardar(): void {
                                 class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none"
                             >
                                 <option value="">Seleccione</option>
-                                <option v-for="resultado in props.resultados" :key="resultado.value" :value="resultado.value">
+                                <option
+                                    v-for="resultado in props.resultados"
+                                    :key="resultado.value"
+                                    :value="resultado.value"
+                                >
                                     {{ resultado.label }}
                                 </option>
                             </select>

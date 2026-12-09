@@ -19,8 +19,12 @@ const limites = computed(() => {
         return { minX: 0, maxX: 1, minY: 0, maxY: 1 };
     }
 
-    const xs = puntos.map((punto) => punto[0]).filter((valor): valor is number => Number.isFinite(valor));
-    const ys = puntos.map((punto) => punto[1]).filter((valor): valor is number => Number.isFinite(valor));
+    const xs = puntos
+        .map((punto) => punto[0])
+        .filter((valor): valor is number => Number.isFinite(valor));
+    const ys = puntos
+        .map((punto) => punto[1])
+        .filter((valor): valor is number => Number.isFinite(valor));
 
     if (xs.length === 0 || ys.length === 0) {
         return { minX: 0, maxX: 1, minY: 0, maxY: 1 };
@@ -41,8 +45,10 @@ const limites = computed(() => {
 
 function proyectar(punto: number[]): string {
     const { minX, maxX, minY, maxY } = limites.value;
-    const x = ((punto[0] - minX) / (maxX - minX)) * (ANCHO - MARGEN * 2) + MARGEN;
-    const y = (1 - (punto[1] - minY) / (maxY - minY)) * (ALTO - MARGEN * 2) + MARGEN;
+    const x =
+        ((punto[0] - minX) / (maxX - minX)) * (ANCHO - MARGEN * 2) + MARGEN;
+    const y =
+        (1 - (punto[1] - minY) / (maxY - minY)) * (ALTO - MARGEN * 2) + MARGEN;
 
     return `${x.toFixed(2)},${y.toFixed(2)}`;
 }
@@ -66,7 +72,12 @@ function color(feature: FeatureTrazado): string {
 
 <template>
     <div class="overflow-hidden rounded-md border border-border/70 bg-muted/30">
-        <svg :viewBox="`0 0 ${ANCHO} ${ALTO}`" class="h-48 w-full" role="img" aria-label="Vista previa del trazado">
+        <svg
+            :viewBox="`0 0 ${ANCHO} ${ALTO}`"
+            class="h-48 w-full"
+            role="img"
+            aria-label="Vista previa del trazado"
+        >
             <rect :width="ANCHO" :height="ALTO" fill="transparent" />
             <polygon
                 v-for="feature in features"
@@ -81,7 +92,11 @@ function color(feature: FeatureTrazado): string {
                 v-for="feature in features"
                 :key="`${feature.properties.clave}-etiqueta`"
                 :x="proyectar(anilloDe(feature)[0] ?? [0, 0]).split(',')[0]"
-                :y="Number(proyectar(anilloDe(feature)[0] ?? [0, 0]).split(',')[1]) - 6"
+                :y="
+                    Number(
+                        proyectar(anilloDe(feature)[0] ?? [0, 0]).split(',')[1],
+                    ) - 6
+                "
                 class="fill-foreground text-[10px]"
             >
                 {{ feature.properties.tipo }}

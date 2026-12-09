@@ -1,15 +1,21 @@
 <script setup lang="ts">
 import { MapPinned, PenLine, Slash } from '@lucide/vue';
 import { Button } from '@/components/ui/button';
-import type { ModalidadGuardada, ModalidadTrazado } from '@/lib/agrotraza/trazado';
+import type {
+    ModalidadGuardada,
+    ModalidadTrazado,
+} from '@/lib/agrotraza/trazado';
 
-const props = withDefaults(defineProps<{
-    modelValue: ModalidadTrazado;
-    bloqueada: boolean;
-    modalidadGuardada?: ModalidadGuardada | null;
-}>(), {
-    modalidadGuardada: null,
-});
+const props = withDefaults(
+    defineProps<{
+        modelValue: ModalidadTrazado;
+        bloqueada: boolean;
+        modalidadGuardada?: ModalidadGuardada | null;
+    }>(),
+    {
+        modalidadGuardada: null,
+    },
+);
 
 const emit = defineEmits<{
     'update:modelValue': [valor: ModalidadTrazado];
@@ -56,27 +62,43 @@ function elegir(valor: ModalidadTrazado): void {
                 :key="opcion.valor"
                 type="button"
                 class="flex items-start gap-2 rounded-md border p-3 text-left text-sm transition-colors"
-                :class="modelValue === opcion.valor
-                    ? 'border-primary bg-primary/5 text-foreground'
-                    : 'border-border/70 bg-background text-muted-foreground hover:border-primary/50'"
+                :class="
+                    modelValue === opcion.valor
+                        ? 'border-primary bg-primary/5 text-foreground'
+                        : 'border-border/70 bg-background text-muted-foreground hover:border-primary/50'
+                "
                 @click="elegir(opcion.valor)"
             >
                 <component :is="opcion.icono" class="mt-0.5 size-4 shrink-0" />
                 <span class="min-w-0">
-                    <span class="block font-medium text-foreground">{{ opcion.titulo }}</span>
+                    <span class="block font-medium text-foreground">{{
+                        opcion.titulo
+                    }}</span>
                     <span class="block text-xs">{{ opcion.detalle }}</span>
                 </span>
             </button>
         </div>
-        <p v-if="bloqueada && modalidadGuardada !== null && modelValue !== modalidadGuardada" class="text-xs text-muted-foreground">
-            El trazado guardado usa otra modalidad. Cambiar requiere reiniciar las geometrías;
-            sectores, lotes y su historial se conservan.
+        <p
+            v-if="
+                bloqueada &&
+                modalidadGuardada !== null &&
+                modelValue !== modalidadGuardada
+            "
+            class="text-xs text-muted-foreground"
+        >
+            El trazado guardado usa otra modalidad. Cambiar requiere reiniciar
+            las geometrías; sectores, lotes y su historial se conservan.
             <Button
                 type="button"
                 variant="link"
                 size="sm"
                 class="h-auto p-0"
-                @click="emit('reiniciar', modelValue === 'plano' ? 'plano' : 'geografico')"
+                @click="
+                    emit(
+                        'reiniciar',
+                        modelValue === 'plano' ? 'plano' : 'geografico',
+                    )
+                "
             >
                 Reiniciar trazado
             </Button>

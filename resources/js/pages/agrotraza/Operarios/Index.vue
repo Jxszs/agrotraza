@@ -29,7 +29,11 @@ const puedeGestionar = esGestor(usePage().props.auth.user.role);
 const filtros = reactive({ q: props.filtros.q ?? '' });
 
 function filtrar(): void {
-    router.get('/operarios', { ...filtros }, { preserveState: true, preserveScroll: true, replace: true });
+    router.get(
+        '/operarios',
+        { ...filtros },
+        { preserveState: true, preserveScroll: true, replace: true },
+    );
 }
 </script>
 
@@ -51,7 +55,10 @@ function filtrar(): void {
         <div class="agro-panel mb-4 p-4">
             <form class="agro-filter-grid" @submit.prevent="filtrar">
                 <div>
-                    <label class="mb-1.5 block text-xs font-medium text-muted-foreground">Nombre o documento</label>
+                    <label
+                        class="mb-1.5 block text-xs font-medium text-muted-foreground"
+                        >Nombre o documento</label
+                    >
                     <Input v-model="filtros.q" placeholder="Buscar operario" />
                 </div>
                 <div class="flex items-end gap-2">
@@ -73,24 +80,53 @@ function filtrar(): void {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="operario in props.operarios.data" :key="operario.id" class="border-t border-border/60">
-                            <td class="agro-td font-medium">{{ operario.nombre }}</td>
-                            <td class="agro-td">{{ operario.documento ?? '—' }}</td>
+                        <tr
+                            v-for="operario in props.operarios.data"
+                            :key="operario.id"
+                            class="border-t border-border/60"
+                        >
+                            <td class="agro-td font-medium">
+                                {{ operario.nombre }}
+                            </td>
+                            <td class="agro-td">
+                                {{ operario.documento ?? '—' }}
+                            </td>
                             <td class="agro-td">
                                 <span v-if="operario.asignaciones.length">
-                                    {{ operario.asignaciones.map((a) => `${a.predio}: ${a.fecha_inicio}`).join(' · ') }}
+                                    {{
+                                        operario.asignaciones
+                                            .map(
+                                                (a) =>
+                                                    `${a.predio}: ${a.fecha_inicio}`,
+                                            )
+                                            .join(' · ')
+                                    }}
                                 </span>
-                                <span v-else class="text-muted-foreground">Sin asignación</span>
+                                <span v-else class="text-muted-foreground"
+                                    >Sin asignación</span
+                                >
                             </td>
                             <td class="agro-td">
                                 <StatusBadge
-                                    :value="operario.activo ? 'activo' : 'inactivo'"
-                                    :label="operario.activo ? 'Activo' : 'Inactivo'"
+                                    :value="
+                                        operario.activo ? 'activo' : 'inactivo'
+                                    "
+                                    :label="
+                                        operario.activo ? 'Activo' : 'Inactivo'
+                                    "
                                 />
                             </td>
                             <td class="agro-td text-right">
-                                <Link v-if="puedeGestionar" :href="`/operarios/${operario.id}/edit`">
-                                    <Button variant="ghost" size="icon-sm" title="Editar"><Pencil /></Button>
+                                <Link
+                                    v-if="puedeGestionar"
+                                    :href="`/operarios/${operario.id}/edit`"
+                                >
+                                    <Button
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        title="Editar"
+                                        ><Pencil
+                                    /></Button>
                                 </Link>
                             </td>
                         </tr>

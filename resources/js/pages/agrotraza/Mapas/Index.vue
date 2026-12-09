@@ -51,8 +51,11 @@ let dibujos: L.FeatureGroup | null = null;
 const esTrazadoPlano = computed(() => {
     const metadata = props.mapa?.geojson?.metadata;
 
-    return typeof metadata === 'object' && metadata !== null
-        && (metadata as Record<string, unknown>).crs === 'local-m';
+    return (
+        typeof metadata === 'object' &&
+        metadata !== null &&
+        (metadata as Record<string, unknown>).crs === 'local-m'
+    );
 });
 
 function sincronizarGeojson(): void {
@@ -71,14 +74,17 @@ onMounted(() => {
     leafletMap = L.map(contenedor.value).setView([-16.5, -68.15], 11);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
     }).addTo(leafletMap);
 
     dibujos = L.featureGroup().addTo(leafletMap);
 
     if (props.mapa !== null && Object.keys(props.mapa.geojson).length > 0) {
-        const capa = L.geoJSON(props.mapa.geojson as unknown as Parameters<typeof L.geoJSON>[0]);
+        const capa = L.geoJSON(
+            props.mapa.geojson as unknown as Parameters<typeof L.geoJSON>[0],
+        );
         dibujos.addLayer(capa);
 
         if (dibujos.getBounds().isValid()) {
@@ -128,7 +134,10 @@ onBeforeUnmount(() => {
 
 function guardar(): void {
     if (esTrazadoPlano.value) {
-        form.setError('geojson', 'Este trazado usa metros y no puede editarse con el mapa geográfico. Use el asistente de trazado del predio.');
+        form.setError(
+            'geojson',
+            'Este trazado usa metros y no puede editarse con el mapa geográfico. Use el asistente de trazado del predio.',
+        );
 
         return;
     }
@@ -138,7 +147,11 @@ function guardar(): void {
 }
 
 function eliminar(): void {
-    if (!confirm('¿Eliminar el mapa de este lote? La geometría anterior quedará en el historial.')) {
+    if (
+        !confirm(
+            '¿Eliminar el mapa de este lote? La geometría anterior quedará en el historial.',
+        )
+    ) {
         return;
     }
 
@@ -159,17 +172,23 @@ function eliminar(): void {
         >
             <template #actions>
                 <Link href="/lotes">
-                    <Button variant="outline" size="sm"><ArrowLeft /> Volver a lotes</Button>
+                    <Button variant="outline" size="sm"
+                        ><ArrowLeft /> Volver a lotes</Button
+                    >
                 </Link>
             </template>
         </PageHeader>
 
-        <div class="mb-4 flex items-start gap-3 rounded-md border border-border/70 bg-muted/40 p-4 text-sm text-muted-foreground">
+        <div
+            class="mb-4 flex items-start gap-3 rounded-md border border-border/70 bg-muted/40 p-4 text-sm text-muted-foreground"
+        >
             <MapPinned class="mt-0.5 size-4 shrink-0" />
             <p>
                 {{ props.lote.ruta }} · Superficie registrada:
-                <span class="font-medium tabular-nums">{{ props.lote.superficie ?? '—' }} ha</span>.
-                El dibujo es una referencia visual manual, no una medición certificada ni un cálculo automático de área.
+                <span class="font-medium tabular-nums"
+                    >{{ props.lote.superficie ?? '—' }} ha</span
+                >. El dibujo es una referencia visual manual, no una medición
+                certificada ni un cálculo automático de área.
             </p>
         </div>
 
@@ -184,14 +203,22 @@ function eliminar(): void {
                         class="flex h-[520px] flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border/70 bg-muted/30 p-6 text-center text-sm text-muted-foreground"
                     >
                         <p class="max-w-md font-medium text-foreground">
-                            Este mapa fue trazado en metros (plano 2D) y no puede mostrarse sobre teselas geográficas.
+                            Este mapa fue trazado en metros (plano 2D) y no
+                            puede mostrarse sobre teselas geográficas.
                         </p>
                         <p class="max-w-md">
-                            Para consultarlo o editarlo, abra el asistente de trazado del predio. El mapa geográfico
-                            reinterpretaría las coordenadas y podría perder la geometría original.
+                            Para consultarlo o editarlo, abra el asistente de
+                            trazado del predio. El mapa geográfico
+                            reinterpretaría las coordenadas y podría perder la
+                            geometría original.
                         </p>
-                        <Link v-if="props.lote.predio_id" :href="`/predios/${props.lote.predio_id}/edit`">
-                            <Button variant="outline" size="sm">Abrir asistente de trazado</Button>
+                        <Link
+                            v-if="props.lote.predio_id"
+                            :href="`/predios/${props.lote.predio_id}/edit`"
+                        >
+                            <Button variant="outline" size="sm"
+                                >Abrir asistente de trazado</Button
+                            >
                         </Link>
                     </div>
                     <div
@@ -199,10 +226,17 @@ function eliminar(): void {
                         ref="contenedor"
                         class="h-[520px] w-full overflow-hidden rounded-md border border-border/70 bg-muted"
                     />
-                    <p v-if="!puedeGestionar" class="mt-3 text-xs text-muted-foreground">
-                        Tu rol tiene acceso de lectura. Un administrador o ingeniero puede dibujar y editar geometrías.
+                    <p
+                        v-if="!puedeGestionar"
+                        class="mt-3 text-xs text-muted-foreground"
+                    >
+                        Tu rol tiene acceso de lectura. Un administrador o
+                        ingeniero puede dibujar y editar geometrías.
                     </p>
-                    <p v-if="form.errors.geojson" class="mt-3 text-sm text-destructive">
+                    <p
+                        v-if="form.errors.geojson"
+                        class="mt-3 text-sm text-destructive"
+                    >
                         {{ form.errors.geojson }}
                     </p>
                 </CardContent>
@@ -210,13 +244,24 @@ function eliminar(): void {
 
             <div class="space-y-5">
                 <Card v-if="puedeGestionar">
-                    <CardHeader><CardTitle class="text-base">Datos del mapa</CardTitle></CardHeader>
+                    <CardHeader
+                        ><CardTitle class="text-base"
+                            >Datos del mapa</CardTitle
+                        ></CardHeader
+                    >
                     <CardContent>
                         <form class="space-y-4" @submit.prevent="guardar">
-                            <FormField label="Nombre" required :error="form.errors.nombre">
+                            <FormField
+                                label="Nombre"
+                                required
+                                :error="form.errors.nombre"
+                            >
                                 <Input v-model="form.nombre" />
                             </FormField>
-                            <FormField label="Descripción" :error="form.errors.descripcion">
+                            <FormField
+                                label="Descripción"
+                                :error="form.errors.descripcion"
+                            >
                                 <textarea
                                     v-model="form.descripcion"
                                     rows="3"
@@ -229,25 +274,61 @@ function eliminar(): void {
                                 hint="Se registra en el historial cuando la geometría cambia."
                                 :error="form.errors.motivo"
                             >
-                                <Input v-model="form.motivo" placeholder="Ej. Ajuste de límites observado en campo" />
+                                <Input
+                                    v-model="form.motivo"
+                                    placeholder="Ej. Ajuste de límites observado en campo"
+                                />
                             </FormField>
                             <label class="flex items-center gap-2 text-sm">
-                                <input v-model="form.activo" type="checkbox" class="size-4 rounded border-input" />
+                                <input
+                                    v-model="form.activo"
+                                    type="checkbox"
+                                    class="size-4 rounded border-input"
+                                />
                                 Mapa activo
                             </label>
-                            <textarea v-model="form.geojson" class="hidden" aria-hidden="true" tabindex="-1" />
-                            <Button type="submit" class="w-full" :disabled="form.processing || esTrazadoPlano">
+                            <textarea
+                                v-model="form.geojson"
+                                class="hidden"
+                                aria-hidden="true"
+                                tabindex="-1"
+                            />
+                            <Button
+                                type="submit"
+                                class="w-full"
+                                :disabled="form.processing || esTrazadoPlano"
+                            >
                                 Guardar mapa
                             </Button>
-                            <p v-if="esTrazadoPlano" class="text-xs text-muted-foreground">
-                                La edición geográfica está desactivada para trazados en metros.
+                            <p
+                                v-if="esTrazadoPlano"
+                                class="text-xs text-muted-foreground"
+                            >
+                                La edición geográfica está desactivada para
+                                trazados en metros.
                             </p>
                         </form>
 
-                        <div v-if="props.mapa" class="mt-5 border-t border-border/60 pt-4">
-                            <p class="mb-2 text-xs font-medium text-muted-foreground">Eliminar mapa</p>
-                            <Input v-model="motivoEliminacion" placeholder="Motivo de la eliminación" class="mb-2" />
-                            <Button variant="destructive" size="sm" class="w-full" @click="eliminar">
+                        <div
+                            v-if="props.mapa"
+                            class="mt-5 border-t border-border/60 pt-4"
+                        >
+                            <p
+                                class="mb-2 text-xs font-medium text-muted-foreground"
+                            >
+                                Eliminar mapa
+                            </p>
+                            <Input
+                                v-model="motivoEliminacion"
+                                placeholder="Motivo de la eliminación"
+                                class="mb-2"
+                            />
+                            <Button
+                                variant="destructive"
+                                size="sm"
+                                class="w-full"
+                                @click="eliminar"
+                            >
                                 <Trash2 /> Eliminar mapa
                             </Button>
                         </div>
@@ -255,9 +336,16 @@ function eliminar(): void {
                 </Card>
 
                 <Card>
-                    <CardHeader><CardTitle class="text-base">Historial de geometría</CardTitle></CardHeader>
+                    <CardHeader
+                        ><CardTitle class="text-base"
+                            >Historial de geometría</CardTitle
+                        ></CardHeader
+                    >
                     <CardContent>
-                        <p v-if="props.mapa" class="mb-3 text-xs text-muted-foreground">
+                        <p
+                            v-if="props.mapa"
+                            class="mb-3 text-xs text-muted-foreground"
+                        >
                             Última actualización: {{ props.mapa.actualizado }}
                         </p>
                         <ul v-if="props.versiones.length" class="space-y-2">
@@ -266,12 +354,24 @@ function eliminar(): void {
                                 :key="version.id"
                                 class="rounded-md border border-border/60 p-3 text-xs"
                             >
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="font-medium">Versión {{ version.numero_version }}</span>
-                                    <StatusBadge :value="`${version.geometrias}`" :label="`${version.geometrias} geom.`" />
+                                <div
+                                    class="flex items-center justify-between gap-2"
+                                >
+                                    <span class="font-medium"
+                                        >Versión
+                                        {{ version.numero_version }}</span
+                                    >
+                                    <StatusBadge
+                                        :value="`${version.geometrias}`"
+                                        :label="`${version.geometrias} geom.`"
+                                    />
                                 </div>
-                                <p class="mt-1 text-muted-foreground">{{ version.motivo }}</p>
-                                <p class="mt-1 text-muted-foreground">{{ version.usuario }} · {{ version.fecha }}</p>
+                                <p class="mt-1 text-muted-foreground">
+                                    {{ version.motivo }}
+                                </p>
+                                <p class="mt-1 text-muted-foreground">
+                                    {{ version.usuario }} · {{ version.fecha }}
+                                </p>
                             </li>
                         </ul>
                         <EmptyState
